@@ -9,7 +9,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import io.github.aedev.flow.R
@@ -42,9 +41,9 @@ internal fun FlowHeaderLogoIcon(
         label = "awfiPlayMarkAlpha",
     )
     Icon(
-        painter = painterResource(R.drawable.awfiplay_logo),
+        painter = painterResource(R.drawable.ic_awfiplay_mark),
         contentDescription = "AwfiPlay",
         modifier = modifier.graphicsLayer { this.alpha = alpha },
-        tint = Color.Unspecified,
+        tint = MaterialTheme.colorScheme.onSurface,
     )
 }
