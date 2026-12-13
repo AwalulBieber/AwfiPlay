@@ -1295,7 +1295,7 @@ class PlayerPreferences(
     /** The shape a paused morphing cover rests in; null keeps the track's own shape. */
     val miniCoverPausedShape: Flow<CoverShape?> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> parsePausedCoverShape(preferences[Keys.MINI_COVER_PAUSED_SHAPE]) }
+            .map { preferences -> parsePausedCoverShape(preferences[Keys.MINI_COVER_PAUSED_SHAPE] ?: CoverShape.COOKIE_9.name) }
 
     suspend fun setMiniCoverPausedShape(shape: CoverShape?) {
         context.playerPreferencesDataStore.edit { preferences ->
@@ -1334,7 +1334,7 @@ class PlayerPreferences(
     /** Whether the mini player's cover keeps its progress ring. */
     val miniCoverRing: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.MINI_COVER_RING] ?: true }
+            .map { preferences -> preferences[Keys.MINI_COVER_RING] ?: false }
 
     suspend fun setMiniCoverRing(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
