@@ -1,6 +1,7 @@
 package io.github.aedev.flow.ui.screens.settings.about
 
 import android.os.Build
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,7 +35,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat
@@ -110,6 +113,9 @@ private fun AboutHeader() {
                 .getOrNull()
                 ?.let { it.versionName to PackageInfoCompat.getLongVersionCode(it).toString() }
         }
+    val logoBitmap = remember(context) {
+        runCatching { BitmapFactory.decodeResource(context.resources, R.drawable.awfiplay_mark)?.asImageBitmap() }.getOrNull()
+    }
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         shape = RoundedCornerShape(28.dp),
@@ -121,12 +127,11 @@ private fun AboutHeader() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_awfiplay_mark),
-                contentDescription = stringResource(R.string.app_name),
-                modifier = Modifier.size(LogoSize),
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
+            if (logoBitmap != null) {
+                Image(bitmap = logoBitmap, contentDescription = stringResource(R.string.app_name), modifier = Modifier.size(LogoSize), contentScale = ContentScale.Fit)
+            } else {
+                Icon(painter = androidx.compose.ui.res.painterResource(R.drawable.ic_awfiplay_mark), contentDescription = stringResource(R.string.app_name), modifier = Modifier.size(LogoSize), tint = MaterialTheme.colorScheme.onSurface)
+            }
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
