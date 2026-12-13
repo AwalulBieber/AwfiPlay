@@ -1193,9 +1193,9 @@ class PlayerPreferences(
                 runCatching {
                     MusicPlayerBackgroundStyle.valueOf(
                         preferences[Keys.MUSIC_PLAYER_BACKGROUND_STYLE]
-                            ?: MusicPlayerBackgroundStyle.DEFAULT.name,
+                            ?: MusicPlayerBackgroundStyle.COVER_COLOURS.name,
                     )
-                }.getOrDefault(MusicPlayerBackgroundStyle.DEFAULT)
+                }.getOrDefault(MusicPlayerBackgroundStyle.COVER_COLOURS)
             }
 
     suspend fun setMusicPlayerBackgroundStyle(style: MusicPlayerBackgroundStyle) {
