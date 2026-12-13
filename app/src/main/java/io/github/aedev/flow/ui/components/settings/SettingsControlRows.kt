@@ -1,6 +1,8 @@
 package io.github.aedev.flow.ui.components.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,8 +51,9 @@ fun <T> SettingsToggleGroupRow(
     enabled: Boolean = true,
     preview: (@Composable () -> Unit)? = null,
     titleBadge: Boolean = false,
+    containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
 ) {
-    SettingsControlRowFrame(shape = shape, modifier = modifier) {
+    SettingsControlRowFrame(shape = shape, modifier = modifier, containerColor = containerColor) {
         SettingsControlRowTitle(title = title, summary = summary, enabled = enabled, badge = titleBadge)
         preview?.invoke()
         FlowConnectedToggleGroup(
@@ -77,6 +80,7 @@ fun SettingsSliderRow(
     enabled: Boolean = true,
     titleBadge: Boolean = false,
     centered: Boolean = false,
+    containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
 ) {
     var draft by remember(value) { mutableFloatStateOf(value) }
     SettingsControlRowFrame(shape = shape, modifier = modifier) {
@@ -120,6 +124,7 @@ fun SettingsSliderRow(
 private fun SettingsControlRowFrame(
     shape: Shape,
     modifier: Modifier,
+    containerColor: androidx.compose.ui.graphics.Color,
     content: @Composable () -> Unit,
 ) {
     Column(
@@ -127,7 +132,8 @@ private fun SettingsControlRowFrame(
             modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(containerColor)
+                .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)), shape)
                 .padding(horizontal = ControlRowHorizontalPadding, vertical = ControlRowVerticalPadding),
         verticalArrangement = Arrangement.spacedBy(ControlRowSpacing),
     ) {
