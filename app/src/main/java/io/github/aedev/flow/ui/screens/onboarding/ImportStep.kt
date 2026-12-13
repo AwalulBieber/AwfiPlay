@@ -184,7 +184,7 @@ private fun SourceGlyph(source: ImportSource) {
             val iconRes = source.iconRes
             if (iconRes != null) {
                 // Metrolist's icon is light grey artwork that vanishes on a light disc; it reads as a silhouette.
-                val tint = if (source == ImportSource.METROLIST) MaterialTheme.colorScheme.onSurface else Color.Unspecified
+                val tint = Color.Unspecified
                 Icon(painterResource(iconRes), contentDescription = null, tint = tint, modifier = Modifier.size(GlyphIconSize))
             } else {
                 val fallback = if (source == ImportSource.SPOTIFY) Icons.Outlined.LibraryMusic else Icons.Outlined.History
