@@ -14,6 +14,7 @@ import io.github.aedev.flow.ui.components.shared.LocalSkeletonGradientEnabled
 import io.github.aedev.flow.ui.theme.CustomTheme
 import io.github.aedev.flow.ui.theme.FlowFontFamily
 import io.github.aedev.flow.ui.theme.FlowTheme
+import io.github.aedev.flow.ui.theme.AppFontWeight
 import io.github.aedev.flow.ui.theme.ThemeMode
 import io.github.aedev.flow.ui.theme.ThemeVariant
 import kotlinx.coroutines.flow.Flow
@@ -29,6 +30,7 @@ data class ThemeSettings(
     val systemDarkThemeMode: ThemeMode = ThemeMode.MONOCHROME,
     val systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
     val fontFamily: FontFamily = FlowFontFamily,
+    val fontWeight: AppFontWeight = AppFontWeight.REGULAR,
     val skeletonGradient: Boolean = false,
     val loadingAnimation: LoadingAnimation = LoadingAnimation.PULSE,
     val marqueeEnabled: Boolean = true,
@@ -40,6 +42,7 @@ fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSetting
         ThemeSettings(mode, variant, custom, light, dark)
     }.combine(systemDarkThemeVariant) { settings, darkVariant -> settings.copy(systemDarkThemeVariant = darkVariant) }
         .combine(fonts.fontFamily) { settings, family -> settings.copy(fontFamily = family) }
+        .combine(fonts.fontWeight) { settings, weight -> settings.copy(fontWeight = weight) }
         .combine(skeletonGradient) { settings, gradient -> settings.copy(skeletonGradient = gradient) }
         .combine(loadingAnimation) { settings, animation -> settings.copy(loadingAnimation = animation) }
         .combine(marqueeEnabled) { settings, marquee -> settings.copy(marqueeEnabled = marquee) }
@@ -57,6 +60,7 @@ fun FlowTheme(
     systemDarkThemeMode = settings.systemDarkThemeMode,
     systemDarkThemeVariant = settings.systemDarkThemeVariant,
     fontFamily = settings.fontFamily,
+    fontWeight = settings.fontWeight,
     content = {
         CompositionLocalProvider(
             LocalSkeletonGradientEnabled provides settings.skeletonGradient,
