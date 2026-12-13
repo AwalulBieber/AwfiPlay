@@ -24,9 +24,9 @@ internal data class MiniPlayerLook(
     val coverShape: MiniCoverShape = MiniCoverShape.CIRCLE,
     val coverMotion: MiniCoverMotion = MiniCoverMotion.ON_PLAY,
     val coverShapes: List<CoverShape> = DefaultCoverShapes,
-    val pausedShape: CoverShape? = CoverShape.CIRCLE,
+    val pausedShape: CoverShape? = CoverShape.COOKIE_9,
     val barProgress: MiniBarProgress = MiniBarProgress.NONE,
-    val coverRing: Boolean = true,
+    val coverRing: Boolean = false,
     val buttons: List<MiniBarButton> = DefaultMiniBarButtons,
     val coverTap: MiniCoverTap = MiniCoverTap.OPEN,
     val longPress: MiniLongPress = MiniLongPress.NOTHING,
@@ -46,9 +46,9 @@ internal fun rememberMiniPlayerLook(): MiniPlayerLook {
     val coverShape by preferences.miniCoverShape.collectAsState(initial = MiniCoverShape.MORPHING)
     val coverMotion by preferences.miniCoverMotion.collectAsState(initial = MiniCoverMotion.ON_PLAY)
     val coverShapes by preferences.miniCoverShapes.collectAsState(initial = DefaultCoverShapes)
-    val pausedShape by preferences.miniCoverPausedShape.collectAsState(initial = CoverShape.CIRCLE)
+    val pausedShape by preferences.miniCoverPausedShape.collectAsState(initial = CoverShape.COOKIE_9)
     val barProgress by preferences.miniBarProgress.collectAsState(initial = MiniBarProgress.NONE)
-    val coverRing by preferences.miniCoverRing.collectAsState(initial = true)
+    val coverRing by preferences.miniCoverRing.collectAsState(initial = false)
     val buttons by preferences.miniBarButtons.collectAsState(initial = DefaultMiniBarButtons)
     val coverTap by preferences.miniCoverTap.collectAsState(initial = MiniCoverTap.OPEN)
     val longPress by preferences.miniLongPress.collectAsState(initial = MiniLongPress.NOTHING)
