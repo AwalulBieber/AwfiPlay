@@ -95,11 +95,11 @@ class AppFontPreferences
             }
         }
 
-        suspend fun getSettingsBackup(): SettingsBackup = SettingsBackup(strings = mapOf(FONT.name to font.first().storageId))
+        suspend fun getSettingsBackup(): SettingsBackup = SettingsBackup(strings = mapOf(FONT.name to font.first().storageId, FONT_WEIGHT.name to fontWeight.first().storageId))
 
         suspend fun restoreSettings(backup: SettingsBackup) {
-            val restored = backup.strings[FONT.name] ?: return
-            setFont(AppFont.fromStorage(restored))
+            backup.strings[FONT.name]?.let { setFont(AppFont.fromStorage(it)) }
+            backup.strings[FONT_WEIGHT.name]?.let { setFontWeight(AppFontWeight.fromStorage(it)) }
         }
 
         companion object {
