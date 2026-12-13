@@ -138,7 +138,7 @@ private fun AboutHeader() {
         verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_notification_logo),
+            painter = painterResource(R.drawable.ic_awfiplay_mark),
             contentDescription = null,
             modifier = Modifier.size(LogoSize),
             tint = MaterialTheme.colorScheme.onSurface,
