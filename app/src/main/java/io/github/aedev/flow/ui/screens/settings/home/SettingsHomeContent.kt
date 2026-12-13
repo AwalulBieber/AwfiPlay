@@ -48,15 +48,6 @@ internal fun SettingsListScope.homeContent(
     state: SettingsHomeState,
     actions: SettingsHomeActions,
 ) {
-    item(HomeIndex.persona.key) {
-        PersonaEntryCard(
-            persona = state.persona,
-            selected = state.selected == SettingsDestination.TASTE,
-            onOpen = { actions.onOpen(SettingsTarget(SettingsDestination.TASTE)) },
-            modifier = state.selectedFocusModifier(SettingsDestination.TASTE),
-        )
-    }
-
     fun SettingsGroupScope.page(destination: SettingsDestination) =
         nav(
             entry = DestinationIndex.entry(destination),
@@ -67,73 +58,32 @@ internal fun SettingsListScope.homeContent(
             modifier = state.selectedFocusModifier(destination),
         )
 
-    // TV Home has no logo to long-press.
-    val deepFlowHint = R.string.deep_flow_long_press_hint.takeUnless { onTv }
-    group(key = "home.engine", header = R.string.settings_flow_engine_header, footer = deepFlowHint) {
-        row(HomeIndex.deepFlow.key) { shape ->
-            FlowSwitchRow(
-                title = stringResource(HomeIndex.deepFlow.title),
-                supportingText = deepFlowStatus(state.deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
-                checked = state.deepFlow.active,
-                onCheckedChange = actions.onDeepFlowChange,
-                leadingIcon = HomeRowIcons.DeepFlow,
-                shape = shape,
-            )
-        }
-        row(HomeIndex.deepFlowDuration.key) { shape ->
-            FlowNavRow(
-                title = stringResource(HomeIndex.deepFlowDuration.title),
-                supportingText = deepFlowDurationLabel(state.deepFlow.expireHours),
-                onClick = actions.onDurationClick,
-                leadingIcon = HomeRowIcons.DeepFlowDuration,
-                shape = shape,
-            )
-        }
-        switch(
-            HomeIndex.deepFlowHistory,
-            checked = state.deepFlow.saveToHistory,
-            onCheckedChange = actions.onSaveHistoryChange,
-            icon = HomeRowIcons.DeepFlowHistory,
-        )
-        switch(
-            HomeIndex.deepFlowScrobble,
-            checked = state.deepFlow.scrobble,
-            onCheckedChange = actions.onScrobbleChange,
-            icon = HomeRowIcons.DeepFlowScrobble,
-        )
-        switch(
-            HomeIndex.deepFlowOnSearch,
-            checked = state.deepFlow.showOnSearch,
-            onCheckedChange = actions.onShowOnSearchChange,
-            icon = HomeRowIcons.DeepFlowOnSearch,
-        )
+    group(key = "awfiplay.appearance", header = R.string.awfiplay_settings_appearance) {
+        page(SettingsDestination.APPEARANCE)
+        page(SettingsDestination.WIDGETS)
+        page(SettingsDestination.PLAYER_APPEARANCE)
+    }
+    group(key = "awfiplay.language_content", header = R.string.awfiplay_settings_language_content) {
+        page(SettingsDestination.LANGUAGE_REGION)
+        page(SettingsDestination.CONTENT)
         page(SettingsDestination.TOPICS)
     }
-    group(key = "home.look", header = R.string.settings_group_look) {
-        page(SettingsDestination.APPEARANCE)
-        page(SettingsDestination.LANGUAGE_REGION)
-        page(SettingsDestination.WIDGETS)
+    group(key = "awfiplay.privacy_history", header = R.string.awfiplay_settings_privacy_history) {
+        page(SettingsDestination.HISTORY)
+        page(SettingsDestination.SECURITY)
+        page(SettingsDestination.WELLBEING)
     }
-    group(key = "home.watching", header = R.string.settings_group_watching) {
-        page(SettingsDestination.PLAYBACK)
-        page(SettingsDestination.QUALITY)
-        page(SettingsDestination.CONTENT)
-        page(SettingsDestination.INTEGRATIONS)
-    }
-    group(key = "home.data", header = R.string.settings_group_data) {
-        page(SettingsDestination.PROFILES)
+    group(key = "awfiplay.storage", header = R.string.awfiplay_settings_storage) {
+        page(SettingsDestination.DOWNLOADS)
         page(SettingsDestination.BACKUP)
         page(SettingsDestination.SYNC)
-        page(SettingsDestination.HISTORY)
-        page(SettingsDestination.DOWNLOADS)
     }
-    group(key = "home.system", header = R.string.settings_group_system) {
-        page(SettingsDestination.NOTIFICATIONS)
+    group(key = "awfiplay.connections", header = R.string.awfiplay_settings_connections) {
+        page(SettingsDestination.INTEGRATIONS)
         page(SettingsDestination.NETWORK)
-        page(SettingsDestination.WELLBEING)
-        page(SettingsDestination.SECURITY)
+        page(SettingsDestination.NOTIFICATIONS)
     }
-    group(key = "home.about", header = R.string.settings_header_about) {
+    group(key = "awfiplay.about", header = R.string.settings_header_about) {
         page(SettingsDestination.ABOUT)
         page(SettingsDestination.DIAGNOSTICS)
         if (BuildConfig.UPDATER_ENABLED) {
