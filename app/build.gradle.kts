@@ -88,15 +88,7 @@ android {
         includeInBundle = false
     }
 
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a")
-            // No universal APK: keep the downloadable artifact as small as possible.
-            isUniversalApk = false
-        }
-    }
+    // ABI filtering is handled by defaultConfig.ndk above; do not combine it with ABI splits.
 
     flavorDimensions += "version"
     productFlavors {
