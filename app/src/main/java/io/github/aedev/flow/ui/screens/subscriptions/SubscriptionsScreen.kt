@@ -239,6 +239,7 @@ fun SubscriptionsScreen(
                         header = {
                             FlowTopBar(
                                 title = stringResource(R.string.top_bar_subscriptions_title),
+                                subtitle = stringResource(R.string.awfiplay_subscriptions_subtitle),
                                 crowded = true,
                                 actions = {
                                     IconButton(onClick = { viewModel.toggleViewMode() }) {
