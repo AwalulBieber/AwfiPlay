@@ -6938,8 +6938,8 @@ enum class NavBarStyle {
 }
 
 data class NavBarLook(
-    val style: NavBarStyle = NavBarStyle.STANDARD,
-    val labels: NavBarLabels = NavBarLabels.ALWAYS,
+    val style: NavBarStyle = NavBarStyle.FLOATING,
+    val labels: NavBarLabels = NavBarLabels.NEVER,
     val scrub: Boolean = true,
     val iconPop: Boolean = false,
     val scroll: NavBarScroll = NavBarScroll.SHRINK,
