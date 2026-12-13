@@ -2,7 +2,6 @@ package io.github.aedev.flow.ui.screens.settings.index
 
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.backup.ExportKind
-import io.github.aedev.flow.data.backup.ImportKind
 import io.github.aedev.flow.ui.components.settings.SettingEntry
 import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsTabs
@@ -18,17 +17,6 @@ internal object BackupIndex {
             keywords = R.string.settings_keywords_backup,
             section = R.string.settings_backup_tab_export,
             tab = SettingsTabs.BACKUP_EXPORT,
-            destination = page,
-        )
-
-    fun importEntry(kind: ImportKind) =
-        SettingEntry(
-            key = "backup.import.${kind.name.lowercase()}",
-            title = kind.titleRes,
-            summary = kind.descriptionRes,
-            keywords = R.string.settings_keywords_backup,
-            section = R.string.settings_backup_tab_import,
-            tab = SettingsTabs.BACKUP_IMPORT,
             destination = page,
         )
 
@@ -52,5 +40,5 @@ internal object BackupIndex {
     val backUpNow = auto("now", R.string.auto_backup_run_now)
 
     val all: List<SettingEntry> =
-        ExportKind.entries.map(::exportEntry) + ImportKind.entries.map(::importEntry) + listOf(schedule, type, folder, lastRun, backUpNow)
+        ExportKind.entries.map(::exportEntry) + listOf(schedule, type, folder, lastRun, backUpNow)
 }
