@@ -54,10 +54,14 @@ jobs:
             echo "KEY_PASSWORD=$password"
           } >> "$GITHUB_ENV"
 
-      - name: Build GitHub Debug and Release APKs
+      - name: Build GitHub Debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleGithubDebug :app:assembleGithubRelease --no-daemon --build-cache --max-workers=2 --console=plain --stacktrace
+          ./gradlew :app:assembleGithubDebug --no-daemon --build-cache --max-workers=1 --console=plain --stacktrace
+
+      - name: Build GitHub Release APK
+        run: |
+          ./gradlew :app:assembleGithubRelease --no-daemon --build-cache --max-workers=1 --console=plain --stacktrace
 
       - name: Upload release APKs
         uses: actions/upload-artifact@v4
