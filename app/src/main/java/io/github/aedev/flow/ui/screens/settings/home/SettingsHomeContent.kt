@@ -63,25 +63,21 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.WIDGETS)
         page(SettingsDestination.PLAYER_APPEARANCE)
     }
-    group(key = "awfiplay.language_content", header = R.string.awfiplay_settings_language_content) {
+    group(key = "awfiplay.content_playback", header = R.string.awfiplay_settings_language_content) {
         page(SettingsDestination.LANGUAGE_REGION)
         page(SettingsDestination.CONTENT)
         page(SettingsDestination.TOPICS)
-    }
-    group(key = "awfiplay.privacy_history", header = R.string.awfiplay_settings_privacy_history) {
-        page(SettingsDestination.HISTORY)
-        page(SettingsDestination.SECURITY)
-        page(SettingsDestination.WELLBEING)
-    }
-    group(key = "awfiplay.storage", header = R.string.awfiplay_settings_storage) {
-        page(SettingsDestination.DOWNLOADS)
-        page(SettingsDestination.BACKUP)
-        page(SettingsDestination.SYNC)
-    }
-    group(key = "awfiplay.connections", header = R.string.awfiplay_settings_connections) {
         page(SettingsDestination.INTEGRATIONS)
         page(SettingsDestination.NETWORK)
         page(SettingsDestination.NOTIFICATIONS)
+    }
+    group(key = "awfiplay.privacy_storage", header = R.string.awfiplay_settings_privacy_history) {
+        page(SettingsDestination.HISTORY)
+        page(SettingsDestination.SECURITY)
+        page(SettingsDestination.WELLBEING)
+        page(SettingsDestination.DOWNLOADS)
+        page(SettingsDestination.BACKUP)
+        page(SettingsDestination.SYNC)
     }
     group(key = "awfiplay.about", header = R.string.settings_header_about) {
         page(SettingsDestination.ABOUT)
