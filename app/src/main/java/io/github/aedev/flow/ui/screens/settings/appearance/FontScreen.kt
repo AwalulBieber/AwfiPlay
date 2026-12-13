@@ -33,6 +33,7 @@ import io.github.aedev.flow.ui.components.settings.notice
 import io.github.aedev.flow.ui.components.settings.option
 import io.github.aedev.flow.ui.screens.settings.index.FontIndex
 import io.github.aedev.flow.ui.theme.AppFont
+import io.github.aedev.flow.ui.theme.AppFontWeight
 import io.github.aedev.flow.ui.utils.rememberDocumentPickerAvailable
 
 private const val BYTES_PER_MB = 1024 * 1024
@@ -48,6 +49,7 @@ internal fun FontScreen(
     viewModel: FontViewModel = hiltViewModel(),
 ) {
     val selection by viewModel.selection.collectAsStateWithLifecycle()
+    val fontWeight by viewModel.fontWeight.collectAsStateWithLifecycle()
     val importResult by viewModel.importResult.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     // Font files have no reliable MIME type across file managers, so every file is offered and the name is checked.
@@ -93,6 +95,16 @@ internal fun FontScreen(
                     icon = Icons.Outlined.UploadFile,
                     showChevron = false,
                     onClick = { picker.launch(arrayOf(ANY_FILE)) },
+                )
+            }
+        }
+        group(key = "font.weight", header = R.string.settings_font_title) {
+            listOf(AppFontWeight.REGULAR, AppFontWeight.MEDIUM, AppFontWeight.BOLD).forEach { weight ->
+                option(
+                    key = "font.weight.${weight.storageId}",
+                    label = weight.label,
+                    selected = fontWeight == weight,
+                    onClick = { viewModel.selectWeight(weight) },
                 )
             }
         }
