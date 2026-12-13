@@ -225,6 +225,22 @@ internal fun HomeFeedBody(
             )
         }
 
+        // A successful fetch can still produce no recommendations (for example, a fresh install
+        // with no usable discovery seeds). Never fall through to an empty LazyVerticalGrid: show
+        // the same actionable retry state instead of leaving Home completely blank.
+        uiState.videos.isEmpty() &&
+            uiState.shorts.isEmpty() &&
+            uiState.continueWatchingVideos.isEmpty() &&
+            !uiState.isLoading -> {
+            HomeErrorState(
+                error = uiState.error ?: stringResource(R.string.error_failed_to_load_feed),
+                onRetry = { viewModel.retry() },
+                onDownloadClick = onVideoClick,
+                onOpenDownloads = onOpenDownloads,
+                modifier = belowHeader,
+            )
+        }
+
         else -> {
             ReportDrawnWhen {
                 uiState.videos.isNotEmpty() ||
