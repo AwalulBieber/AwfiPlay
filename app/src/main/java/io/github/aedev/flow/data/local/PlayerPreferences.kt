@@ -1867,7 +1867,7 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.BOTTOM_NAV_LABELS]
                     ?.let { stored -> runCatching { NavBarLabels.valueOf(stored) }.getOrNull() }
-                    ?: NavBarLabels.ALWAYS
+                    ?: NavBarLabels.NEVER
             }.distinctUntilChanged()
 
     suspend fun setBottomNavLabels(labels: NavBarLabels) {
@@ -1881,7 +1881,7 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.BOTTOM_NAV_STYLE]
                     ?.let { stored -> runCatching { NavBarStyle.valueOf(stored) }.getOrNull() }
-                    ?: NavBarStyle.STANDARD
+                    ?: NavBarStyle.FLOATING
             }.distinctUntilChanged()
 
     suspend fun setBottomNavStyle(style: NavBarStyle) {
