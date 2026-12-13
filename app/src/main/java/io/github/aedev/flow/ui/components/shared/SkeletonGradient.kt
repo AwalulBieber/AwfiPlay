@@ -41,7 +41,7 @@ data class SkeletonGradient(
 val LocalSkeletonGradientEnabled = staticCompositionLocalOf { false }
 
 /** How loading placeholders move. A user setting. */
-val LocalLoadingAnimation = staticCompositionLocalOf { LoadingAnimation.PULSE }
+val LocalLoadingAnimation = staticCompositionLocalOf { LoadingAnimation.SHIMMER }
 
 /**
  * The tone [gain] times as far from [rest] as [peak] is, so a pulse between two close surface tones
