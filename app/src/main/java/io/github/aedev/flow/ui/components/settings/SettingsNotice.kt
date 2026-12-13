@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -58,9 +60,10 @@ fun SettingsNotice(
     val colors = MaterialTheme.colorScheme
     Surface(
         modifier = modifier.fillMaxWidth().padding(top = NoticeTopPadding),
-        shape = MaterialTheme.shapes.large,
-        color = if (isWarning) colors.errorContainer else colors.surfaceContainer,
+        shape = RoundedCornerShape(22.dp),
+        color = if (isWarning) colors.errorContainer.copy(alpha = 0.82f) else colors.surfaceContainerHigh.copy(alpha = 0.72f),
         contentColor = if (isWarning) colors.onErrorContainer else colors.onSurfaceVariant,
+        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.12f)),
     ) {
         Column {
             NoticeBody(text, icon, title, isWarning, Modifier.padding(NoticePadding))
