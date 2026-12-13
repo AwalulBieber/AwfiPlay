@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.data.profile.StoreScope
 import io.github.aedev.flow.ui.theme.AppFont
+import io.github.aedev.flow.ui.theme.AppFontWeight
 import io.github.aedev.flow.ui.theme.appFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -44,6 +45,12 @@ class AppFontPreferences
     ) {
         private val appContext = context.applicationContext
         val customFonts = CustomFontStore(appContext)
+
+        val fontWeight: Flow<AppFontWeight> = appContext.appFontDataStore.data.map { AppFontWeight.fromStorage(it[FONT_WEIGHT]) }.distinctUntilChanged()
+
+        suspend fun setFontWeight(weight: AppFontWeight) {
+            appContext.appFontDataStore.edit { it[FONT_WEIGHT] = weight.storageId }
+        }
 
         val font: Flow<AppFont> = appContext.appFontDataStore.data.map { AppFont.fromStorage(it[FONT]) }
 
@@ -97,10 +104,11 @@ class AppFontPreferences
 
         companion object {
             private val FONT = stringPreferencesKey("app_font")
+            private val FONT_WEIGHT = stringPreferencesKey("app_font_weight")
             private val CUSTOM_NAME = stringPreferencesKey("app_font_custom_name")
             private val CUSTOM_IMPORTED_AT = longPreferencesKey("app_font_custom_imported_at")
 
             /** The settings [getSettingsBackup] carries. */
-            internal val SETTING_NAMES: Set<String> = setOf(FONT.name)
+            internal val SETTING_NAMES: Set<String> = setOf(FONT.name, FONT_WEIGHT.name)
         }
     }
