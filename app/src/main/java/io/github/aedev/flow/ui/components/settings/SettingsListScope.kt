@@ -2,6 +2,10 @@ package io.github.aedev.flow.ui.components.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -9,15 +13,14 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.aedev.flow.ui.components.shared.FlowSectionHeader
+import androidx.compose.ui.unit.sp
 import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
-import io.github.aedev.flow.ui.components.shared.flowRowGroupShape
 
-internal val SettingsRowGap = FlowSegmentedGap
-private val GroupHeaderTopPadding = 8.dp
+internal val SettingsRowGap = 10.dp
+private val GroupHeaderTopPadding = 18.dp
 
 /** Lines the header text up with the row titles below it, whose own padding is 16 dp. */
-private val GroupHeaderInset = 12.dp
+private val GroupHeaderInset = 4.dp
 
 @DslMarker
 annotation class SettingsDsl
@@ -59,9 +62,13 @@ class SettingsListScope internal constructor(
         lazy.item(key = keys.add(key)) {
             SettingsColumnFrame(Modifier.padding(horizontal = GroupHeaderInset)) {
                 SettingsHighlightFrame(key = key, shape = RectangleShape) {
-                    FlowSectionHeader(
-                        text = text(),
-                        modifier = Modifier.padding(top = GroupHeaderTopPadding),
+                    Text(
+                        text = text().uppercase(),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.1.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = GroupHeaderTopPadding, bottom = 2.dp),
                     )
                 }
             }
@@ -84,7 +91,7 @@ class SettingsListScope internal constructor(
         if (header != null) header(key = key, text = header)
         built.forEachIndexed { index, row ->
             lazy.item(key = keys.add(row.key)) {
-                val shape = flowRowGroupShape(index = index, count = built.size)
+                val shape = RoundedCornerShape(22.dp)
                 SettingsColumnFrame(Modifier.padding(horizontal = SettingsHorizontalPadding)) {
                     SettingsHighlightFrame(key = row.key, shape = shape) { row.content(shape) }
                 }
