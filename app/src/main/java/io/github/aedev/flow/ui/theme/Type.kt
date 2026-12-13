@@ -7,6 +7,18 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/** User-adjustable overall text thickness. */
+enum class AppFontWeight(val label: String, val storageId: String) {
+    REGULAR("Regular", "regular"),
+    MEDIUM("Medium", "medium"),
+    BOLD("Bold", "bold");
+
+    companion object {
+        fun fromStorage(value: String?): AppFontWeight =
+            entries.firstOrNull { it.storageId == value } ?: REGULAR
+    }
+}
+
 /** The system font (Roboto on most devices); the app font when the user has not picked another. */
 val FlowFontFamily: FontFamily = FontFamily.Default
 
