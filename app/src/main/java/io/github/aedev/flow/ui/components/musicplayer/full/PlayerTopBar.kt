@@ -66,8 +66,8 @@ fun PlayerTopBar(
                         Text(
                             text = stringResource(R.string.now_playing),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp,
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = 0.1.sp,
                             color = contentColor.copy(alpha = 0.9f),
                         )
                     }
