@@ -44,11 +44,7 @@ internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
 }
 
 internal fun SettingsListScope.importPage(onImport: (ImportKind) -> Unit) {
-    ImportSource.entries.forEachIndexed { index, source ->
-        group(key = "backup.import.section.$index", header = source.titleRes) {
-            source.kinds.forEach { kind -> nav(BackupIndex.importEntry(kind), onClick = { onImport(kind) }, showChevron = false) }
-        }
-    }
+    // AwfiPlay intentionally exposes no import entry points in Settings.
 }
 
 internal class AutoBackupState(
