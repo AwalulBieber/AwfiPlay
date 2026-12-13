@@ -1321,8 +1321,8 @@ class PlayerPreferences(
     val miniBarBackground: Flow<MiniBarBackground> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                runCatching { MiniBarBackground.valueOf(preferences[Keys.MINI_BAR_BACKGROUND] ?: MiniBarBackground.OUTLINED.name) }
-                    .getOrDefault(MiniBarBackground.OUTLINED)
+                runCatching { MiniBarBackground.valueOf(preferences[Keys.MINI_BAR_BACKGROUND] ?: MiniBarBackground.TINTED.name) }
+                    .getOrDefault(MiniBarBackground.TINTED)
             }
 
     suspend fun setMiniBarBackground(background: MiniBarBackground) {
