@@ -14,12 +14,6 @@ enum class ImportSource(
     @DrawableRes val iconRes: Int?,
     val kinds: List<ImportKind>,
 ) {
-    FLOW(
-        R.string.settings_backup_restore_flow,
-        R.string.onboarding_import_source_flow,
-        R.drawable.ic_flow_logo,
-        listOf(ImportKind.FLOW_BACKUP, ImportKind.MASTER, ImportKind.ENGINE, ImportKind.MUSIC_BRAIN),
-    ),
     YOUTUBE(
         R.string.settings_backup_source_youtube,
         R.string.onboarding_import_source_youtube,
@@ -33,30 +27,6 @@ enum class ImportSource(
             ImportKind.WATCH_LATER,
             ImportKind.YOUTUBE_MUSIC_PLAYLIST,
         ),
-    ),
-    NEWPIPE(
-        R.string.settings_backup_source_newpipe,
-        R.string.settings_backup_source_newpipe,
-        R.drawable.ic_newpipe,
-        listOf(ImportKind.NEWPIPE_SUBSCRIPTIONS, ImportKind.NEWPIPE_HISTORY, ImportKind.NEWPIPE_PLAYLISTS),
-    ),
-    LIBRETUBE(
-        R.string.settings_backup_source_libretube,
-        R.string.settings_backup_source_libretube,
-        R.drawable.ic_libretube,
-        listOf(ImportKind.LIBRETUBE_SUBSCRIPTIONS, ImportKind.LIBRETUBE_PLAYLISTS),
-    ),
-    FREETUBE(
-        R.string.settings_backup_source_freetube,
-        R.string.settings_backup_source_freetube,
-        null,
-        listOf(ImportKind.FREETUBE_HISTORY),
-    ),
-    METROLIST(
-        R.string.settings_backup_source_metrolist,
-        R.string.settings_backup_source_metrolist,
-        R.drawable.ic_metrolist,
-        listOf(ImportKind.METROLIST),
     ),
     SPOTIFY(
         R.string.settings_backup_source_spotify,
