@@ -1,6 +1,7 @@
 package io.github.aedev.flow.ui.screens.settings.about
 
 import android.os.Build
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -121,11 +123,11 @@ private fun AboutHeader() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_awfiplay_mark),
-                contentDescription = null,
+            Image(
+                painter = painterResource(R.drawable.awfiplay_mark),
+                contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier.size(LogoSize),
-                tint = MaterialTheme.colorScheme.onSurface,
+                contentScale = ContentScale.Fit,
             )
             Text(
                 text = stringResource(R.string.app_name),
