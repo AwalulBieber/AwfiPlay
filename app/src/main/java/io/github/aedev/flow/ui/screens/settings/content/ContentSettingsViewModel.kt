@@ -22,7 +22,7 @@ class ContentSettingsViewModel
         val homeFeed = preferences.homeFeedEnabled.asState(true)
         val refreshOnReselect = preferences.refreshHomeOnReselect.asState(true)
         val feedAutoplay = preferences.feedAutoplay.asState(FeedAutoplay.OFF)
-        val homeChips = preferences.homeChipsEnabled.asState(true)
+        val homeChips = preferences.homeChipsEnabled.asState(false)
         val homeNewVideosButton = preferences.homeNewVideosButtonEnabled.asState(true)
         val continueWatching = preferences.continueWatchingEnabled.asState(true)
         val homeShortsShelf = preferences.homeShortsShelfEnabled.asState(true)
