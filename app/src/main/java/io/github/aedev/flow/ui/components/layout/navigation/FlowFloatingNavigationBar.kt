@@ -164,10 +164,7 @@ internal fun FlowFloatingNavigationBar(
         HorizontalFloatingToolbar(
             expanded = true,
             colors =
-                FloatingToolbarDefaults.standardFloatingToolbarColors(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.76f),
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                ),
+                FloatingToolbarDefaults.standardFloatingToolbarColors(),
             // Items bring their own height; the toolbar's vertical padding would make the bar taller than 64 dp.
             contentPadding = PaddingValues(horizontal = sidePadding),
             modifier =
