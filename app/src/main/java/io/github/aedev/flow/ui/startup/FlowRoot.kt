@@ -128,7 +128,8 @@ internal fun FlowRoot(
     }
 
     FlowTheme(theme) {
-        var showAwfiPlayIntro by remember { mutableStateOf(true) }
+        var showAwfiPlayIntro by remember { mutableStateOf(false) }
+        var awfiPlayIntroStarted by remember { mutableStateOf(false) }
         val splashTone = splashTone(MaterialTheme.colorScheme.background)
         val selectedIcon by appIconController.selected.collectAsState(initial = null)
         LaunchedEffect(splashTone, selectedIcon) { splashController.rememberTheme(splashTone, appIconController.activeSuffix()) }
@@ -191,7 +192,13 @@ internal fun FlowRoot(
                                                     onPendingRouteConsumed = links::consumeRoute,
                                                     downloadVideoId = downloadVideoId,
                                                     onDownloadConsumed = links::consumeDownload,
-                                                    onStartDestinationKnown = { splashController.contentReady = true },
+                                                    onStartDestinationKnown = {
+                                                        splashController.contentReady = true
+                                                        if (!awfiPlayIntroStarted) {
+                                                            awfiPlayIntroStarted = true
+                                                            showAwfiPlayIntro = true
+                                                        }
+                                                    },
                                                 )
                                             }
                                         }
