@@ -7,6 +7,7 @@ import io.github.aedev.flow.data.local.AppFontSelection
 import io.github.aedev.flow.data.local.FontImportResult
 import io.github.aedev.flow.ui.screens.settings.SettingsViewModel
 import io.github.aedev.flow.ui.theme.AppFont
+import io.github.aedev.flow.ui.theme.AppFontWeight
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +20,7 @@ class FontViewModel
         private val preferences: AppFontPreferences,
     ) : SettingsViewModel() {
         val selection = preferences.selection.asState(AppFontSelection())
+        val fontWeight = preferences.fontWeight.asState(AppFontWeight.REGULAR)
 
         private val _importResult = MutableStateFlow<FontImportResult?>(null)
 
@@ -26,6 +28,8 @@ class FontViewModel
         val importResult: StateFlow<FontImportResult?> = _importResult.asStateFlow()
 
         fun select(font: AppFont) = write { preferences.setFont(font) }
+
+        fun selectWeight(weight: AppFontWeight) = write { preferences.setFontWeight(weight) }
 
         fun import(uri: Uri) =
             write {
