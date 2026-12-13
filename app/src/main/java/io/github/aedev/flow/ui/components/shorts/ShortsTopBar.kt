@@ -60,7 +60,7 @@ internal fun ShortsTopBar(
             Text(
                 text = stringResource(R.string.shorts),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = PlayerScrimContent,
             )
             if (onSearch != null) {
