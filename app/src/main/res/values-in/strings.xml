@@ -72,7 +72,7 @@
     <string name="notification_badge_9_plus">9+</string>
     <string name="new_update_available">Pembaruan Baru Tersedia</string>
     <string name="update_available_template">%1$s kini tersedia</string>
-    <string name="update_flow">Perbarui Flow</string>
+    <string name="update_flow">Perbarui AwfiPlay</string>
     <string name="views_count_short_template">%1$s penayangan</string>
     <string name="library_settings_data_header"><![CDATA[Pengaturan &amp; Data]]></string>
     <string name="settings">Pengaturan</string>
@@ -110,8 +110,8 @@
     <string name="settings_item_time_management_subtitle">Statistik penggunaan, pengingat waktu tidur</string>
     <string name="settings_item_export_data">Ekspor Data</string>
     <string name="settings_item_import_data">Impor Data</string>
-    <string name="settings_item_about_flow">Tentang Flow</string>
-    <string name="settings_item_about_flow_subtitle">Versi, Lisensi, Kontributor</string>
+    <string name="settings_item_about_flow">Tentang AwfiPlay</string>
+    <string name="settings_item_about_flow_subtitle">Versi, Pengembang, Lisensi</string>
     <string name="settings_item_support">Dukungan &amp; Donasi</string>
     <string name="settings_item_support_subtitle">Bantu dukung pengembangan Flow</string>
     <string name="settings_export_success">Data berhasil diekspor</string>
@@ -411,7 +411,7 @@
     <string name="settings_region_dialog_title">Pilih Wilayah</string>
     <string name="settings_language_dialog_title">Pilih Bahasa Aplikasi</string>
     <string name="settings_language_system_default">Default sistem</string>
-    <string name="appearance_subtitle">Personalisasi pengalaman Flow Anda</string>
+    <string name="appearance_subtitle">Personalisasi pengalaman AwfiPlay Anda</string>
     <string name="appearance_category_custom">Kustom</string>
     <string name="appearance_applied_toast">Diterapkan: %1$s</string>
     <string name="appearance_customize_theme">Sesuaikan Tema</string>
@@ -562,7 +562,7 @@
     <string name="content_settings_video_card_mark_watched_title">Tombol tandai sudah ditonton pada kartu video</string>
     <string name="content_settings_video_card_mark_watched_subtitle">Tombol mata pada kartu untuk menandai video sebagai telah ditonton</string>
     <string name="content_settings_show_app_logo_title">Tampilkan ikon logo aplikasi</string>
-    <string name="content_settings_show_app_logo_subtitle">Tampilkan logo Flow di bilah atas Beranda</string>
+    <string name="content_settings_show_app_logo_subtitle">Tampilkan logo AwfiPlay di bilah atas Beranda</string>
     <string name="content_settings_header_content_components">Komponen Konten</string>
     <string name="content_settings_hide_watched_title">Sembunyikan Video yang Sudah Ditonton</string>
     <string name="content_settings_hide_watched_subtitle">Saring video yang sudah Anda tonton dari umpan beranda dan langganan</string>
@@ -1003,7 +1003,7 @@
     <string name="playlist_empty_desc">Tambahkan video dari pemutar video\nuntuk membangun daftar putar Anda</string>
     <string name="delete_playlist_dialog_title">Hapus daftar putar?</string>
     <string name="delete_playlist_dialog_text">Ini akan menghapus secara permanen \'%1$s\' beserta semua videonya.</string>
-    <string name="welcome_to_flow">Selamat Datang di Flow</string>
+    <string name="welcome_to_flow">Selamat Datang di AwfiPlay</string>
     <string name="onboarding_subtitle">Ceritakan apa yang Anda minati</string>
     <string name="onboarding_instructions">Pilih minimal 3 topik untuk mempersonalisasi pengalaman Anda</string>
     <string name="btn_skip_for_now">Lewati untuk sekarang</string>
@@ -1020,7 +1020,7 @@
     <string name="category_creative">Kreatif</string>
     <string name="category_science_nature">Sains &amp; Alam</string>
     <string name="category_news_current_events">Berita &amp; Peristiwa Terkini</string>
-    <string name="flow_control_center">Pusat Kontrol Flow</string>
+    <string name="flow_control_center">Pusat Kontrol AwfiPlay</string>
     <string name="action_refresh">Segarkan</string>
     <string name="loading_neural_matrix">Memuat Matriks Neural...</string>
     <string name="neural_interest_map_subtitle">Peta minat neural Anda</string>
@@ -1207,7 +1207,7 @@
     <string name="check_for_updates">Periksa Pembaruan</string>
     <string name="check_for_updates_subtitle">Ketuk untuk memeriksa versi terbaru</string>
     <string name="checking_for_updates">Memeriksa pembaruan…</string>
-    <string name="flow_is_up_to_date">Flow sudah terbaru!</string>
+    <string name="flow_is_up_to_date">AwfiPlay sudah versi terbaru!</string>
     <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi Anda.</string>
     <string name="export_engine_data">Ekspor Profil Mesin</string>
     <string name="export_engine_data_subtitle">Buat cadangan kepribadian AI &amp; data pembelajaran Anda</string>
@@ -2087,7 +2087,7 @@
     <string name="ui_navigate">Navigasi</string>
     <string name="ui_options">Opsi</string>
     <string name="ui_selected">Dipilih</string>
-    <string name="ui_flow_logo">Logo Flow</string>
+    <string name="ui_flow_logo">Logo AwfiPlay</string>
     <string name="ui_list_view">Tampilan daftar</string>
     <string name="ui_grid_view">Tampilan kisi</string>
     <string name="ui_back">Kembali</string>
@@ -2829,7 +2829,7 @@
     <plurals name="onboarding_pick_more">
         <item quantity="other">Pilih %d lagi</item>
     </plurals>
-    <string name="onboarding_welcome_title">Jadikan Flow milik Anda</string>
+    <string name="onboarding_welcome_title">Jadikan AwfiPlay milik Anda</string>
     <string name="onboarding_welcome_subtitle">Video dan musik seputar yang Anda sukai. Penyiapan hanya memerlukan satu menit.</string>
     <string name="onboarding_alerts_title">Jangan pernah melewatkan unggahan</string>
     <string name="onboarding_alerts_subtitle">Dapatkan pemberitahuan saat channel Anda mengunggah konten.</string>
