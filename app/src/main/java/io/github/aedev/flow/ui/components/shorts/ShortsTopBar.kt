@@ -59,8 +59,8 @@ internal fun ShortsTopBar(
         } else {
             Text(
                 text = stringResource(R.string.shorts),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleLarge.copy(letterSpacing = (-0.45).sp),
+                fontWeight = FontWeight.Bold,
                 color = PlayerScrimContent,
             )
             if (onSearch != null) {
