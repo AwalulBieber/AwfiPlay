@@ -6491,7 +6491,7 @@ enum class CoverShape(
 
 /** The shapes a morphing cover uses until the user picks their own. */
 val DefaultCoverShapes =
-    listOf(CoverShape.COOKIE_9, CoverShape.CLOVER_4, CoverShape.COOKIE_6, CoverShape.FLOWER, CoverShape.SUNNY, CoverShape.SOFT_BURST)
+    listOf(CoverShape.COOKIE_9)
 
 private const val KEEP_TRACK_SHAPE = "TRACK"
 
