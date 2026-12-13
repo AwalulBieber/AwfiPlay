@@ -39,7 +39,7 @@ object FlowTopBarDefaults {
         )
 
     val titleStyle: TextStyle
-        @Composable get() = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.2).sp)
+        @Composable get() = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.45).sp)
 
     val subtitleStyle: TextStyle
         @Composable get() = MaterialTheme.typography.bodySmall
