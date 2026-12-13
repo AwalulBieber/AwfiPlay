@@ -1,9 +1,6 @@
 package io.github.aedev.flow.ui.screens.subscriptions
 
-import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,7 +16,6 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -110,18 +106,6 @@ fun SubscriptionsScreen(
     }
     BackHandler(enabled = isManagingSubs, onBack = closeManage)
 
-    val importLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-            uri?.let {
-                viewModel.importNewPipeBackup(it)
-                scope.launch {
-                    snackbarHostState.showSnackbar(context.getString(R.string.importing_from_backup))
-                }
-            }
-        }
-
-    LaunchedEffect(viewModel) { viewModel.importMessages.collect { snackbarHostState.showSnackbar(it) } }
-
     val channels = rememberSubscriptionChannels(uiState)
     val sortedChannels = channels.sorted
     val topChannels = channels.quickAccess
@@ -179,12 +163,6 @@ fun SubscriptionsScreen(
                                     )
                                 }
                             }
-                        }
-                        IconButton(onClick = { importLauncher.launch("application/json") }) {
-                            Icon(
-                                imageVector = Icons.Default.Upload,
-                                contentDescription = stringResource(R.string.import_newpipe_backup),
-                            )
                         }
                     },
                 )
