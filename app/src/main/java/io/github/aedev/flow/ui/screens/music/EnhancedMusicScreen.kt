@@ -209,6 +209,7 @@ fun EnhancedMusicScreen(
                             Icon(Icons.Outlined.Search, stringResource(R.string.search))
                         }
                     },
+                    crowded = true,
                 )
             },
         ) { topPadding ->
