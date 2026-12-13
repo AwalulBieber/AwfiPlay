@@ -100,7 +100,12 @@ fun LibraryScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        topBar = { FlowTopBar(title = stringResource(R.string.library)) },
+        topBar = {
+            FlowTopBar(
+                title = stringResource(R.string.library),
+                subtitle = stringResource(R.string.awfiplay_library_subtitle),
+            )
+        },
     ) { padding ->
         LazyColumn(
             state = listState,
