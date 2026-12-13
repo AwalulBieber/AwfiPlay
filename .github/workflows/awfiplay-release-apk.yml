@@ -17,7 +17,7 @@ jobs:
   build-release:
     name: Build installable AwfiPlay release APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
 
     steps:
       - name: Checkout AwfiPlay
@@ -57,7 +57,7 @@ jobs:
       - name: Build GitHub Debug and Release APKs
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleGithubDebug :app:assembleGithubRelease --no-daemon --stacktrace
+          ./gradlew :app:assembleGithubDebug :app:assembleGithubRelease --no-daemon --build-cache --parallel --console=plain --stacktrace
 
       - name: Upload release APKs
         uses: actions/upload-artifact@v4
