@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -122,10 +121,10 @@ private fun AboutHeader() {
             verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
         ) {
             Icon(
-                painter = androidx.compose.ui.res.painterResource(R.drawable.awfiplay_logo),
+                painter = androidx.compose.ui.res.painterResource(R.drawable.ic_awfiplay_mark),
                 contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier.size(LogoSize),
-                tint = Color.Unspecified,
+                tint = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = stringResource(R.string.app_name),
