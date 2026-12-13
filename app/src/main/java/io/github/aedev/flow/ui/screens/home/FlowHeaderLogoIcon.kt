@@ -13,6 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.res.painterResource
 import io.github.aedev.flow.R
 
 /**
@@ -51,8 +54,15 @@ internal fun FlowHeaderLogoIcon(
     if (logo != null) {
         Image(
             bitmap = logo,
-            contentDescription = null,
+            contentDescription = "AwfiPlay",
             modifier = modifier.graphicsLayer { this.alpha = alpha },
+        )
+    } else {
+        Icon(
+            painter = painterResource(R.drawable.ic_awfiplay_mark),
+            contentDescription = "AwfiPlay",
+            modifier = modifier.graphicsLayer { this.alpha = alpha },
+            tint = MaterialTheme.colorScheme.onSurface,
         )
     }
 }

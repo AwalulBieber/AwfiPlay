@@ -91,7 +91,6 @@ fun HomeScreen(
     val homeFeedColumns by preferences.homeFeedColumns.collectAsStateWithLifecycle(initialValue = HomeFeedColumns.ONE)
     val homeFeedEnabled by preferences.homeFeedEnabled.collectAsStateWithLifecycle(initialValue = true)
     val refreshHomeOnReselect by preferences.refreshHomeOnReselect.collectAsStateWithLifecycle(initialValue = true)
-    val showAppLogoIcon by preferences.showAppLogoIcon.collectAsStateWithLifecycle(initialValue = true)
     val deepFlowActive by preferences.deepFlowActive.collectAsStateWithLifecycle(initialValue = false)
 
     val gridStates = rememberHomeGridStates()
@@ -165,12 +164,10 @@ fun HomeScreen(
                             modifier = logoClicks,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            if (showAppLogoIcon) {
-                                FlowHeaderLogoIcon(
-                                    isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(25.dp),
-                                )
-                            }
+                            FlowHeaderLogoIcon(
+                                isDeepFlowActive = deepFlowActive,
+                                modifier = Modifier.size(30.dp),
+                            )
                             Text(
                                 text = "AwfiPlay",
                                 style = MaterialTheme.typography.titleLarge.copy(
