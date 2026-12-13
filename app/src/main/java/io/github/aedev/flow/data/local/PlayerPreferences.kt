@@ -1853,7 +1853,7 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.VIDEO_CARD_STYLE]
                     ?.let { stored -> runCatching { VideoCardStyle.valueOf(stored) }.getOrNull() }
-                    ?: VideoCardStyle.ROUNDED
+                    ?: VideoCardStyle.FULL_WIDTH
             }.distinctUntilChanged()
 
     suspend fun setVideoCardStyle(style: VideoCardStyle) {
@@ -2188,7 +2188,7 @@ class PlayerPreferences(
         context.playerPreferencesDataStore.data
             .map { preferences ->
                 runCatching {
-                    HomeFeedColumns.valueOf(preferences[Keys.HOME_FEED_COLUMNS] ?: HomeFeedColumns.AUTO.name)
+                    HomeFeedColumns.valueOf(preferences[Keys.HOME_FEED_COLUMNS] ?: HomeFeedColumns.ONE.name)
                 }.getOrDefault(HomeFeedColumns.AUTO)
             }
 
