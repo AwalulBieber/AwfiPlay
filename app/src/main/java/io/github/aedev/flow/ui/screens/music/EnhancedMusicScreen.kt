@@ -203,6 +203,7 @@ fun EnhancedMusicScreen(
             header = {
                 FlowTopBar(
                     title = stringResource(R.string.screen_title_music),
+                    subtitle = stringResource(R.string.awfiplay_music_subtitle),
                     actions = {
                         IconButton(onClick = onSearchClick) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.search))
