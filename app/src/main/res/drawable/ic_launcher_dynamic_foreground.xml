@@ -1,2 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/awfiplay_mark" android:antialias="true" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M26,84 L46,24 L55,24 L37,84 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M53,24 L62,24 L82,84 L71,84 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M37,61 L71,61 L75,72 L33,72 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49,40 L62,48 L49,56 Z" />
+</vector>
