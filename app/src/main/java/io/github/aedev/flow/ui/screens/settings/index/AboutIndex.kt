@@ -21,7 +21,7 @@ internal object AboutIndex {
         destination = page,
     )
 
-    val creator = entry("creator", R.string.about_creator, R.string.section_contact, R.string.about_creator_name)
+    val creator = entry("creator", R.string.about_creator, R.string.section_app, R.string.about_creator_name)
     val deviceInfo = entry("device_info", R.string.about_device_info, R.string.section_device)
 
     val all = listOf(creator, deviceInfo)
