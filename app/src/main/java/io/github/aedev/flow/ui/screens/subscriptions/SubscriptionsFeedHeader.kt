@@ -25,8 +25,8 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Channel
 import io.github.aedev.flow.ui.components.shared.FlowFilterChip
 
-internal val GroupRowHorizontalPadding = 12.dp
-private val GroupRowVerticalPadding = 8.dp
+internal val GroupRowHorizontalPadding = 16.dp
+private val GroupRowVerticalPadding = 10.dp
 private val GroupChipSpacing = 8.dp
 private val GroupEditButtonSize = 32.dp
 private val GroupEditGlyphSize = 18.dp
