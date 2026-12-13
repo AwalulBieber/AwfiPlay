@@ -216,21 +216,6 @@ class HomeViewModel
                     if (!enabled && !chipFeeds.state.value.isAll) chipFeeds.select(HomeChip.All.key)
                 }
             }
-            if (HomeFeedCache.isFresh()) {
-                _uiState.update {
-                    it.copy(
-                        videos = HomeFeedCache.videos,
-                        shorts = HomeFeedCache.shorts,
-                        origins = HomeFeedCache.origins,
-                        isLoading = false,
-                        isFlowFeed = true,
-                        lastRefreshTime = HomeFeedCache.timestamp,
-                    )
-                }
-            } else {
-                feedLoader.hydratePersistentHomeFeed()
-                loadFlowFeed(forceRefresh = true)
-            }
         }
 
         fun initialize(context: Context) {
@@ -281,8 +266,27 @@ class HomeViewModel
                 }
             }
 
-            viewModelScope.launch {
+            // The HomeViewModel is constructed while the first screen is composed, before
+            // FlowRoot's engine initialization is guaranteed to finish. Starting the feed from
+            // init can race requireInstance() and permanently settle the first Home load empty.
+            // Initialize the recommendation engine first, then hydrate and fetch the initial feed.
+            viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 FlowNeuroEngine.initialize(context)
+                if (HomeFeedCache.isFresh()) {
+                    _uiState.update {
+                        it.copy(
+                            videos = HomeFeedCache.videos,
+                            shorts = HomeFeedCache.shorts,
+                            origins = HomeFeedCache.origins,
+                            isLoading = false,
+                            isFlowFeed = true,
+                            lastRefreshTime = HomeFeedCache.timestamp,
+                        )
+                    }
+                } else {
+                    feedLoader.hydratePersistentHomeFeed()
+                    loadFlowFeed(forceRefresh = true)
+                }
             }
 
             viewModelScope.launch {
