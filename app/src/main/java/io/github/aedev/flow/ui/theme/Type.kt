@@ -144,8 +144,42 @@ private fun TextStyle.emphasized(weight: FontWeight = FontWeight.Bold): TextStyl
 
 /** The app's type scale, every role (and its emphasized form) set in [family]. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-fun flowTypography(family: FontFamily): Typography {
-    val base = baseTypography(family)
+fun flowTypography(family: FontFamily, fontWeight: AppFontWeight = AppFontWeight.REGULAR): Typography {
+    val original = baseTypography(family)
+    fun adjusted(style: TextStyle): TextStyle {
+        val weight = when (fontWeight) {
+            AppFontWeight.REGULAR -> style.fontWeight
+            AppFontWeight.MEDIUM -> when (style.fontWeight) {
+                FontWeight.Normal -> FontWeight.Medium
+                FontWeight.Medium -> FontWeight.SemiBold
+                FontWeight.SemiBold -> FontWeight.Bold
+                else -> FontWeight.ExtraBold
+            }
+            AppFontWeight.BOLD -> when (style.fontWeight) {
+                FontWeight.Normal -> FontWeight.SemiBold
+                FontWeight.Medium -> FontWeight.Bold
+                else -> FontWeight.ExtraBold
+            }
+        }
+        return style.copy(fontWeight = weight)
+    }
+    val base = original.copy(
+        displayLarge = adjusted(original.displayLarge),
+        displayMedium = adjusted(original.displayMedium),
+        displaySmall = adjusted(original.displaySmall),
+        headlineLarge = adjusted(original.headlineLarge),
+        headlineMedium = adjusted(original.headlineMedium),
+        headlineSmall = adjusted(original.headlineSmall),
+        titleLarge = adjusted(original.titleLarge),
+        titleMedium = adjusted(original.titleMedium),
+        titleSmall = adjusted(original.titleSmall),
+        bodyLarge = adjusted(original.bodyLarge),
+        bodyMedium = adjusted(original.bodyMedium),
+        bodySmall = adjusted(original.bodySmall),
+        labelLarge = adjusted(original.labelLarge),
+        labelMedium = adjusted(original.labelMedium),
+        labelSmall = adjusted(original.labelSmall),
+    )
     return base.copy(
         displayLargeEmphasized = base.displayLarge.emphasized(FontWeight.ExtraBold),
         displayMediumEmphasized = base.displayMedium.emphasized(FontWeight.ExtraBold),
