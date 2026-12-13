@@ -29,7 +29,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.backup.BackupOperation
 import io.github.aedev.flow.data.backup.ExportKind
-import io.github.aedev.flow.data.backup.ImportKind
 import io.github.aedev.flow.data.local.LocalDataManager.AutoBackupFrequency
 import io.github.aedev.flow.data.local.LocalDataManager.AutoBackupType
 import io.github.aedev.flow.ui.components.settings.SettingsPage
@@ -65,15 +64,11 @@ internal fun BackupScreen(
     val severalProfiles by viewModel.severalProfiles.collectAsStateWithLifecycle()
     val folder by viewModel.folder.collectAsStateWithLifecycle()
     val lastRun by viewModel.lastRun.collectAsStateWithLifecycle()
-    val importReport by viewModel.coordinator.importReport.collectAsStateWithLifecycle()
-    var showingReport by rememberSaveable { mutableStateOf(false) }
     var selectedTab by rememberSaveable { mutableStateOf(tab ?: SettingsTabs.BACKUP_EXPORT) }
     var pendingExport by rememberSaveable { mutableStateOf<ExportKind?>(null) }
-    var pendingImport by rememberSaveable { mutableStateOf<ImportKind?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val busy = stringResource(R.string.backup_busy)
-    val showReport = stringResource(R.string.import_report_show)
     val start: (Boolean) -> Unit = { started -> if (!started) scope.launch { snackbarHostState.showSnackbar(busy) } }
 
     (operation as? BackupOperation.Confirming)?.let { confirming ->
@@ -100,13 +95,8 @@ internal fun BackupScreen(
                 snackbarHostState.showSnackbar(message)
                 return@launch
             }
-            val result = snackbarHostState.showSnackbar(message, actionLabel = showReport, duration = SnackbarDuration.Long)
-            if (result == SnackbarResult.ActionPerformed) showingReport = true
+            snackbarHostState.showSnackbar(message)
         }
-    }
-
-    importReport?.takeIf { showingReport }?.let { report ->
-        ImportReportSheet(report = report, onDismiss = { showingReport = false })
     }
 
     val onExported: (Uri?) -> Unit = { uri ->
@@ -116,18 +106,6 @@ internal fun BackupScreen(
     }
     val jsonExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json"), onExported)
     val zipExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip"), onExported)
-    val importPicker =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            val kind = pendingImport
-            pendingImport = null
-            if (uri != null && kind != null) start(kind.start(viewModel.coordinator, listOf(uri)))
-        }
-    val multiImportPicker =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-            val kind = pendingImport
-            pendingImport = null
-            if (uris.isNotEmpty() && kind != null) start(kind.start(viewModel.coordinator, uris))
-        }
     val folderPicker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
             uri?.let(viewModel::setFolder)
@@ -174,11 +152,6 @@ internal fun BackupScreen(
                                 Icons.Outlined.FileUpload,
                             ),
                             FlowToggleOption(
-                                SettingsTabs.BACKUP_IMPORT,
-                                stringResource(R.string.settings_backup_tab_import),
-                                Icons.Outlined.FileDownload,
-                            ),
-                            FlowToggleOption(
                                 SettingsTabs.BACKUP_AUTO,
                                 stringResource(R.string.settings_backup_tab_auto),
                                 Icons.Outlined.Schedule,
@@ -203,13 +176,6 @@ internal fun BackupScreen(
         when {
             !canPickFile -> {
                 notice("backup.no_picker", text = { stringResource(R.string.backup_no_file_picker) }, icon = Icons.Outlined.Info)
-            }
-
-            selectedTab == SettingsTabs.BACKUP_IMPORT -> {
-                importPage { kind ->
-                    pendingImport = kind
-                    if (kind.takesSeveralFiles) multiImportPicker.launch(kind.mimeTypes) else importPicker.launch(kind.mimeTypes)
-                }
             }
 
             selectedTab == SettingsTabs.BACKUP_AUTO -> {
