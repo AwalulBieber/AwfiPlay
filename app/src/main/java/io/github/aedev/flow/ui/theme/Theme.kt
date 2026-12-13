@@ -184,9 +184,9 @@ fun FlowTheme(
             textSecondary = colorScheme.onSurfaceVariant,
             border = colorScheme.outlineVariant,
             success = colorScheme.tertiary,
-            // Brand mark, not a scheme role: the Shorts glyph is red in every theme.
+            // AwfiPlay keeps its Shorts accent monochrome.
             shortsAccent = colorScheme.onSurface,
-            // The creator's like reads as YouTube's own mark, so it keeps the full red in every theme.
+            // Likes follow the active monochrome foreground instead of importing platform branding.
             creatorHeart = colorScheme.onSurface,
         )
 
