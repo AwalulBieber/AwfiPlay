@@ -6,13 +6,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,7 +45,7 @@ import java.time.format.FormatStyle
 private val HeaderSpacing = 8.dp
 
 /**
- * Export, import and automatic backups on one page. Work runs in the backup coordinator, so it
+ * Export and automatic backups on one page. Work runs in the backup coordinator, so it
  * keeps going when this page closes; progress and results show here whenever the page is open.
  */
 @Composable
@@ -82,19 +79,15 @@ internal fun BackupScreen(
     }
 
     LaunchedEffect(operation) {
-        val (message, offersReport) =
+        val message =
             when (val current = operation) {
-                is BackupOperation.Succeeded -> current.message to current.offersReport
-                is BackupOperation.Failed -> current.message to false
+                is BackupOperation.Succeeded -> current.message
+                is BackupOperation.Failed -> current.message
                 else -> return@LaunchedEffect
             }
         viewModel.dismiss()
         // Dismissing changes this effect's key, which would cancel a snackbar shown from here.
         scope.launch {
-            if (!offersReport) {
-                snackbarHostState.showSnackbar(message)
-                return@launch
-            }
             snackbarHostState.showSnackbar(message)
         }
     }
