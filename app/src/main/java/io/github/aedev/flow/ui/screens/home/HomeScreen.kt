@@ -164,8 +164,8 @@ fun HomeScreen(
                             modifier = logoClicks,
                             style =
                                 MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 0.sp,
                                 ),
                         )
                     },
