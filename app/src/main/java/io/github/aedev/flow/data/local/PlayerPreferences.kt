@@ -1207,7 +1207,7 @@ class PlayerPreferences(
     /** Whether the music player's buttons and seek bar take the artwork's colors. */
     val musicArtworkControlColors: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.MUSIC_ARTWORK_CONTROL_COLORS] ?: true }
+            .map { preferences -> preferences[Keys.MUSIC_ARTWORK_CONTROL_COLORS] ?: false }
 
     suspend fun setMusicArtworkControlColors(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
@@ -1218,7 +1218,7 @@ class PlayerPreferences(
     /** Whether the video description, comments, chapters and transcript sheets take the thumbnail's colors. */
     val videoArtworkColors: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.VIDEO_ARTWORK_COLORS] ?: true }
+            .map { preferences -> preferences[Keys.VIDEO_ARTWORK_COLORS] ?: false }
 
     suspend fun setVideoArtworkColors(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
