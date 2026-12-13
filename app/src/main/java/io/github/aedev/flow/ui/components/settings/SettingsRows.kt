@@ -101,6 +101,7 @@ fun SettingsGroupScope.choice(
         leadingIcon = icon,
         shape = shape,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -133,6 +134,7 @@ fun SettingsGroupScope.nav(
         leadingPainter = iconRes?.let { painterResource(it) },
         shape = shape,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -164,7 +166,7 @@ private fun InfoRow(
         modifier = Modifier.dpadFocusStop(shape),
         verticalAlignment = Alignment.CenterVertically,
         shapes = ListItemDefaults.shapes(shape = shape),
-        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f)),
         leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         supportingContent = value?.let { { Text(it) } },
     ) {
