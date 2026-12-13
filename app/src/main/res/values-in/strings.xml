@@ -69,6 +69,11 @@
     <string name="add_to_queue_desc">Tambahkan ke akhir antrean</string>
     <string name="app_name_uppercase">AwfiPlay</string>
     <string name="app_tagline">Your World of Music &amp; Video</string>
+    <string name="awfiplay_settings_appearance">Tampilan</string>
+    <string name="awfiplay_settings_language_content">Bahasa dan konten</string>
+    <string name="awfiplay_settings_privacy_history">Privasi dan riwayat</string>
+    <string name="awfiplay_settings_storage">Penyimpanan</string>
+    <string name="awfiplay_settings_connections">Koneksi</string>
     <string name="awfiplay_music_subtitle">Temukan musik favorit berikutnya</string>
     <string name="awfiplay_library_subtitle">Video, musik, dan playlist tersimpan</string>
     <string name="awfiplay_subscriptions_subtitle">Konten terbaru dari channel langgananmu</string>
