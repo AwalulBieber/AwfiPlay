@@ -92,6 +92,7 @@ internal fun SettingsHomeScreen(
 
     SettingsPage(
         title = stringResource(R.string.settings_title),
+        subtitle = stringResource(R.string.appearance_subtitle),
         onBack = onBack,
         highlight = highlight,
         snackbarHostState = snackbarHostState,
