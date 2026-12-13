@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -159,14 +161,24 @@ fun HomeScreen(
             header = {
                 FlowTopBar(
                     title = {
-                        Text(
-                            text = "AwfiPlay",
+                        Row(
                             modifier = logoClicks,
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = (-0.55).sp,
-                            ),
-                        )
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (showAppLogoIcon) {
+                                FlowHeaderLogoIcon(
+                                    isDeepFlowActive = deepFlowActive,
+                                    modifier = Modifier.size(25.dp),
+                                )
+                            }
+                            Text(
+                                text = "AwfiPlay",
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = (-0.7).sp,
+                                ),
+                            )
+                        }
                     },
                     leading = null,
                     actions = {
