@@ -179,6 +179,7 @@ fun HomeScreen(
                             }
                         }
                     },
+                    crowded = true,
                 )
             },
         ) { topPadding ->
