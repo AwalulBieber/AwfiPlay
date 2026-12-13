@@ -185,6 +185,7 @@ fun FlowSwitchRow(
     shape: Shape = RectangleShape,
     titleBadge: Boolean = false,
     leadingContent: (@Composable () -> Unit)? = null,
+    containerColor: Color? = null,
 ) {
     SegmentedListItem(
         verticalAlignment = Alignment.CenterVertically,
@@ -207,7 +208,7 @@ fun FlowSwitchRow(
                 onCheckedChange = null,
             )
         },
-        colors = rowColors(shape = shape, showSelectedContainer = false),
+        colors = rowColors(shape = shape, showSelectedContainer = false, containerOverride = containerColor),
         contentPadding = rowPadding(shape, SwitchRowVerticalPadding),
     ) {
         FlowBadgedTitle(title = title, badge = titleBadge)
