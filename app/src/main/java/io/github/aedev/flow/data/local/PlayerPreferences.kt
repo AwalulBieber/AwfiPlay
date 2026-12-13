@@ -2175,7 +2175,7 @@ class PlayerPreferences(
     val homeViewMode: Flow<HomeViewMode> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                HomeViewMode.valueOf(preferences[Keys.HOME_VIEW_MODE] ?: HomeViewMode.GRID.name)
+                HomeViewMode.valueOf(preferences[Keys.HOME_VIEW_MODE] ?: HomeViewMode.LIST.name)
             }
 
     suspend fun setHomeViewMode(mode: HomeViewMode) {
