@@ -672,6 +672,7 @@
     <string name="artist">Artist</string>
     <string name="playlist">Playlist</string>
     <string name="app_name_uppercase">AwfiPlay</string>
+    <string name="app_tagline">Your World of Music &amp; Video</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Your personalized feed</string>
     <plurals name="videos_curated_template">
