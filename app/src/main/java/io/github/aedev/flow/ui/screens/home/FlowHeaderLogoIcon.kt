@@ -2,14 +2,17 @@ package io.github.aedev.flow.ui.screens.home
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import io.github.aedev.flow.R
 
 /**
@@ -39,9 +42,17 @@ internal fun FlowHeaderLogoIcon(
         animationSpec = tween(durationMillis = 220),
         label = "awfiPlayMarkAlpha",
     )
-    Image(
-        painter = painterResource(R.drawable.ic_awfiplay_mark),
-        contentDescription = null,
-        modifier = modifier.graphicsLayer { this.alpha = alpha },
-    )
+    val context = LocalContext.current
+    val logo = remember(context) {
+        runCatching {
+            BitmapFactory.decodeResource(context.resources, R.drawable.awfiplay_mark)?.asImageBitmap()
+        }.getOrNull()
+    }
+    if (logo != null) {
+        Image(
+            bitmap = logo,
+            contentDescription = null,
+            modifier = modifier.graphicsLayer { this.alpha = alpha },
+        )
+    }
 }
