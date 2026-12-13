@@ -83,7 +83,7 @@ fun SettingsSliderRow(
     containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
 ) {
     var draft by remember(value) { mutableFloatStateOf(value) }
-    SettingsControlRowFrame(shape = shape, modifier = modifier) {
+    SettingsControlRowFrame(shape = shape, modifier = modifier, containerColor = containerColor) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 SettingsControlRowTitle(title = title, summary = summary, enabled = enabled, badge = titleBadge)
