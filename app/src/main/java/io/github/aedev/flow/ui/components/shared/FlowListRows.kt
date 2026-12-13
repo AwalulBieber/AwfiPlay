@@ -68,6 +68,7 @@ fun FlowSelectionRow(
     showSelectedContainer: Boolean = true,
     enabled: Boolean = true,
     shape: Shape = RectangleShape,
+    containerColor: Color? = null,
 ) {
     SegmentedListItem(
         verticalAlignment = Alignment.CenterVertically,
@@ -84,7 +85,7 @@ fun FlowSelectionRow(
             } else {
                 null
             },
-        colors = rowColors(shape = shape, showSelectedContainer = showSelectedContainer),
+        colors = rowColors(shape = shape, showSelectedContainer = showSelectedContainer, containerOverride = containerColor),
         contentPadding = rowPadding(shape, SelectionRowVerticalPadding),
     ) {
         Text(text = title)
