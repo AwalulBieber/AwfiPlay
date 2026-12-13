@@ -12,15 +12,15 @@ object Dimensions {
     val GridThumbnailHeightSmall: Dp = 104.dp
     val AlbumThumbnailSize: Dp = 144.dp
 
-    val ThumbnailCornerRadius: Dp = 6.dp
-    val CardCornerRadius: Dp = 8.dp
+    val ThumbnailCornerRadius: Dp = 12.dp
+    val CardCornerRadius: Dp = 16.dp
 
     val MoodButtonHeight: Dp = 48.dp
 
-    val ContentPaddingHorizontal: Dp = 12.dp
-    val ContentPaddingVertical: Dp = 12.dp
-    val ItemSpacing: Dp = 12.dp
-    val SectionSpacing: Dp = 16.dp
+    val ContentPaddingHorizontal: Dp = 16.dp
+    val ContentPaddingVertical: Dp = 14.dp
+    val ItemSpacing: Dp = 14.dp
+    val SectionSpacing: Dp = 22.dp
 
     val PlayerHorizontalPadding: Dp = 32.dp
 }
