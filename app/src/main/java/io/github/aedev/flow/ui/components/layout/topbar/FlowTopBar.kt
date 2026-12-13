@@ -1,6 +1,12 @@
 package io.github.aedev.flow.ui.components.layout.topbar
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
@@ -13,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.aedev.flow.R
@@ -94,8 +101,18 @@ fun FlowTopBar(
             FlowGlobalActionsMode.Auto -> onBack == null
         }
 
+    // AwfiPlay's shared top chrome: a compact floating glass capsule instead of
+    // the full-width Material bar inherited from the upstream app.
+    val glassShape = RoundedCornerShape(24.dp)
     TopAppBar(
-        modifier = modifier,
+        modifier = modifier
+            .padding(horizontal = 12.dp, vertical = 7.dp)
+            .shadow(16.dp, glassShape, clip = false)
+            .clip(glassShape)
+            .border(
+                BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
+                glassShape,
+            ),
         title = title,
         navigationIcon = {
             when {
