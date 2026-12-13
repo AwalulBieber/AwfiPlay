@@ -1083,7 +1083,7 @@
     <string name="settings_item_about_flow">About AwfiPlay</string>
     <string name="settings_item_about_flow_subtitle">Version, Developer, License</string>
     <string name="settings_item_support">Support &amp; Donations</string>
-    <string name="settings_item_support_subtitle">Help support the development of Flow</string>
+    <string name="settings_item_support_subtitle">Help support the development of AwfiPlay</string>
     <string name="settings_region_dialog_title">Select Region</string>
     <string name="settings_language_dialog_title">Select App Language</string>
     <string name="settings_language_system_default">System default</string>
