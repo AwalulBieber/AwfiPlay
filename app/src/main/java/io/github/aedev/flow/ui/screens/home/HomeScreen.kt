@@ -159,35 +159,16 @@ fun HomeScreen(
             header = {
                 FlowTopBar(
                     title = {
-                        Column {
-                            Text(
-                                stringResource(R.string.app_name_uppercase),
-                                modifier = logoClicks,
-                                style =
-                                    MaterialTheme.typography.titleLarge.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        letterSpacing = 0.sp,
-                                    ),
-                            )
-                            Text(
-                                stringResource(R.string.app_tagline),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                letterSpacing = 0.15.sp,
-                            )
-                        }
+                        Text(
+                            text = "AwfiPlay",
+                            modifier = logoClicks,
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = (-0.55).sp,
+                            ),
+                        )
                     },
-                    leading =
-                        if (showAppLogoIcon) {
-                            {
-                                FlowHeaderLogoIcon(
-                                    isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(32.dp).then(logoClicks),
-                                )
-                            }
-                        } else {
-                            null
-                        },
+                    leading = null,
                     actions = {
                         if (showSearchAction) {
                             IconButton(onClick = onSearchClick) {
