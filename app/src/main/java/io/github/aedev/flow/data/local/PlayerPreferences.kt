@@ -2246,7 +2246,7 @@ class PlayerPreferences(
 
     val homeChipsEnabled: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.HOME_CHIPS_ENABLED] ?: true }
+            .map { preferences -> preferences[Keys.HOME_CHIPS_ENABLED] ?: false }
 
     suspend fun setHomeChipsEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
