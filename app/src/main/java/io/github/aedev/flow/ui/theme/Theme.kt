@@ -164,6 +164,7 @@ fun FlowTheme(
     systemDarkThemeMode: ThemeMode = ThemeMode.MONOCHROME,
     systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
     fontFamily: FontFamily = FlowFontFamily,
+    fontWeight: AppFontWeight = AppFontWeight.REGULAR,
     content: @Composable () -> Unit,
 ) {
     val colorScheme =
@@ -193,7 +194,7 @@ fun FlowTheme(
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = MotionScheme.expressive(),
-            typography = remember(fontFamily) { flowTypography(fontFamily) },
+            typography = remember(fontFamily, fontWeight) { flowTypography(fontFamily, fontWeight) },
             content = content,
         )
     }
