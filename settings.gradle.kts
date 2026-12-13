@@ -21,8 +21,14 @@ dependencyResolutionManagement {
             name = "MavenCentralGoogleMirror"
             url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
         }
+        // QuackJS is published on JitPack, not Maven Central. Keep its group on
+        // JitPack so a Maven Central 429 cannot stop Gradle before it reaches the host.
+        maven("https://jitpack.io") {
+            content {
+                includeGroup("com.github.MetrolistGroup.quackjs")
+            }
+        }
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 
