@@ -57,7 +57,6 @@ import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwaySt
 import io.github.aedev.flow.ui.components.rememberFeedGridLayout
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.card.LocalVideoCardThumbnailOverlay
-import io.github.aedev.flow.ui.screens.home.chips.HomeChipRow
 import io.github.aedev.flow.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
