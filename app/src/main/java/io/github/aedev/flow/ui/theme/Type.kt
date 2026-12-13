@@ -20,7 +20,7 @@ enum class AppFontWeight(val label: String, val storageId: String) {
 }
 
 /** The system font (Roboto on most devices); the app font when the user has not picked another. */
-val FlowFontFamily: FontFamily = FontFamily.Default
+val FlowFontFamily: FontFamily = FontFamily.SansSerif
 
 /** Material's own scale, for the roles Flow keeps at their Material size. */
 private val MaterialScale = Typography()
