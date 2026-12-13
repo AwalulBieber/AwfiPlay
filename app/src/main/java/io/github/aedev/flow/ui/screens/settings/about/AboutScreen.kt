@@ -2,6 +2,8 @@ package io.github.aedev.flow.ui.screens.settings.about
 
 import android.os.Build
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,11 +56,11 @@ import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
 private const val WEBSITE_URL = "https://flow-tube.org"
-private const val GITHUB_URL = "https://github.com/Flow-Tube/Flow"
+private const val GITHUB_URL = "https://github.com/AwalulBieber/AwfiPlay"
 private const val REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
 private const val CREATOR_URL = "https://github.com/A-EDev"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
-private const val LICENSE_URL = "https://github.com/Flow-Tube/Flow/blob/main/License"
+private const val LICENSE_URL = "https://github.com/AwalulBieber/AwfiPlay/blob/awfiplay-ui-implementation/License"
 private const val CREATOR_AVATAR_URL = "https://github.com/A-EDev.png?size=144"
 
 private val LogoSize = 72.dp
@@ -132,11 +135,17 @@ private fun AboutHeader() {
                 .getOrNull()
                 ?.let { it.versionName to PackageInfoCompat.getLongVersionCode(it).toString() }
         }
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = HeaderPadding),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        shape = RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f)),
     ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(HeaderPadding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
+        ) {
         Icon(
             painter = painterResource(R.drawable.ic_awfiplay_mark),
             contentDescription = null,
@@ -153,6 +162,7 @@ private fun AboutHeader() {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        }
     }
 }
 
@@ -167,7 +177,7 @@ private fun CreatorRow(
         onClick = onClick,
         verticalAlignment = Alignment.CenterVertically,
         shapes = ListItemDefaults.shapes(shape = shape),
-        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f)),
         leadingContent = {
             Box(
                 modifier = Modifier.size(AvatarSize).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest),
