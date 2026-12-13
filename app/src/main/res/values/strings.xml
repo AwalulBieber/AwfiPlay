@@ -673,6 +673,9 @@
     <string name="playlist">Playlist</string>
     <string name="app_name_uppercase">AwfiPlay</string>
     <string name="app_tagline">Your World of Music &amp; Video</string>
+    <string name="awfiplay_music_subtitle">Discover your next favorite sound</string>
+    <string name="awfiplay_library_subtitle">Your saved videos, music, and playlists</string>
+    <string name="awfiplay_subscriptions_subtitle">The latest from channels you follow</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Your personalized feed</string>
     <plurals name="videos_curated_template">
