@@ -74,9 +74,10 @@ android {
             useSupportLibrary = true
         }
 
-        // Support all architectures for maximum device compatibility
+        // AwfiPlay compact APK target: modern Android phones (including the user's ARM64 device).
+        // Build only ARM64 native libraries to avoid bundling unused ABIs.
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.add("arm64-v8a")
         }
     }
 
@@ -91,8 +92,9 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
+            include("arm64-v8a")
+            // No universal APK: keep the downloadable artifact as small as possible.
+            isUniversalApk = false
         }
     }
 
