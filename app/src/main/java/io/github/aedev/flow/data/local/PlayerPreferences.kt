@@ -1193,9 +1193,9 @@ class PlayerPreferences(
                 runCatching {
                     MusicPlayerBackgroundStyle.valueOf(
                         preferences[Keys.MUSIC_PLAYER_BACKGROUND_STYLE]
-                            ?: MusicPlayerBackgroundStyle.BLUR_GRADIENT.name,
+                            ?: MusicPlayerBackgroundStyle.DEFAULT.name,
                     )
-                }.getOrDefault(MusicPlayerBackgroundStyle.BLUR_GRADIENT)
+                }.getOrDefault(MusicPlayerBackgroundStyle.DEFAULT)
             }
 
     suspend fun setMusicPlayerBackgroundStyle(style: MusicPlayerBackgroundStyle) {
@@ -1321,8 +1321,8 @@ class PlayerPreferences(
     val miniBarBackground: Flow<MiniBarBackground> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                runCatching { MiniBarBackground.valueOf(preferences[Keys.MINI_BAR_BACKGROUND] ?: MiniBarBackground.TINTED.name) }
-                    .getOrDefault(MiniBarBackground.TINTED)
+                runCatching { MiniBarBackground.valueOf(preferences[Keys.MINI_BAR_BACKGROUND] ?: MiniBarBackground.OUTLINED.name) }
+                    .getOrDefault(MiniBarBackground.OUTLINED)
             }
 
     suspend fun setMiniBarBackground(background: MiniBarBackground) {
