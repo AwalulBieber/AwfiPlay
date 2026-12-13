@@ -192,6 +192,7 @@ fun SettingsGroupScope.option(
         onClick = onClick,
         enabled = enabled,
         shape = shape,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -215,6 +216,7 @@ fun <T> SettingsGroupScope.toggleGroup(
         shape = shape,
         preview = preview,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -236,6 +238,7 @@ fun <T> SettingsGroupScope.toggleGroup(
         enabled = enabled,
         shape = shape,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -266,6 +269,7 @@ fun SettingsGroupScope.slider(
         shape = shape,
         titleBadge = entry.isNew(),
         centered = centered,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
