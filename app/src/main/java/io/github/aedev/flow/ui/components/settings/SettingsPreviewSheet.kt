@@ -55,35 +55,57 @@ fun <T> SettingsPreviewSheet(
     ) {
         FlowSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)
         LazyColumn(
-            contentPadding =
-                PaddingValues(
-                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + SheetBottomPadding,
-                ),
+            contentPadding = PaddingValues(
+                bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + SheetBottomPadding,
+            ),
         ) {
             items(options) { option ->
-                val isSelected = option == selected
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(option) })
-                            .padding(horizontal = OptionHorizontalPadding, vertical = OptionVerticalPadding),
-                    verticalArrangement = Arrangement.spacedBy(OptionSpacing),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = label(option),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f),
-                        )
-                        if (isSelected) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                    preview(option)
-                }
+                SettingsPreviewOption(
+                    option = option,
+                    selected = option == selected,
+                    label = label,
+                    onSelect = onSelect,
+                    preview = preview,
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun <T> SettingsPreviewOption(
+    option: T,
+    selected: Boolean,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    preview: @Composable (T) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
+                onClick = { onSelect(option) },
+            )
+            .padding(horizontal = OptionHorizontalPadding, vertical = OptionVerticalPadding),
+        verticalArrangement = Arrangement.spacedBy(OptionSpacing),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = label(option),
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        preview(option)
     }
 }
