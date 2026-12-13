@@ -1081,7 +1081,7 @@
     <string name="settings_item_import_data">Import Data</string>
     <string name="settings_item_import_data_subtitle">Restore from backup or import from other apps</string>
     <string name="settings_item_about_flow">About AwfiPlay</string>
-    <string name="settings_item_about_flow_subtitle">Version, Developer, License</string>
+    <string name="settings_item_about_flow_subtitle">Version, creator &amp; TikTok</string>
     <string name="settings_item_support">Support &amp; Donations</string>
     <string name="settings_item_support_subtitle">Help support the development of AwfiPlay</string>
     <string name="settings_region_dialog_title">Select Region</string>
@@ -5139,14 +5139,14 @@
     <string name="donation_currency_solana" translatable="false">Solana</string>
     <string name="donation_currency_usdt" translatable="false">USDT (TRC-20)</string>
     <string name="donation_currency_monero" translatable="false">Monero</string>
-    <string name="settings_keywords_about">version, license, open source, github, reddit, contact, changelog</string>
+    <string name="settings_keywords_about">version, creator, developer, tiktok, device</string>
     <string name="settings_changelog_version">Version %1$s</string>
     <string name="settings_changelog_installed">Installed</string>
     <string name="settings_changelog_prerelease">Pre-release</string>
     <string name="settings_changelog_all_releases">All releases on GitHub</string>
     <string name="settings_changelog_expand">Show changes</string>
     <string name="settings_changelog_collapse">Hide changes</string>
-    <string name="settings_creator_role">AwfiPlay creator and developer</string>
+    <string name="settings_creator_role">Creator · TikTok</string>
     <string name="device_info_section_device">Device</string>
     <string name="device_info_section_system">System</string>
     <string name="device_info_section_display">Display</string>
