@@ -224,7 +224,7 @@ class LocalDataManager
 
         val systemLightThemeMode: Flow<ThemeMode> =
             context.dataStore.data.map { prefs ->
-                parseThemeMode(prefs[SYSTEM_LIGHT_THEME_MODE], ThemeMode.DARK)
+                parseThemeMode(prefs[SYSTEM_LIGHT_THEME_MODE], ThemeMode.MONOCHROME)
             }
 
         suspend fun setSystemLightThemeMode(mode: ThemeMode) {
@@ -235,7 +235,7 @@ class LocalDataManager
 
         val systemDarkThemeMode: Flow<ThemeMode> =
             context.dataStore.data.map { prefs ->
-                parseThemeMode(prefs[SYSTEM_DARK_THEME_MODE], ThemeMode.DARK)
+                parseThemeMode(prefs[SYSTEM_DARK_THEME_MODE], ThemeMode.MONOCHROME)
             }
 
         suspend fun setSystemDarkThemeMode(mode: ThemeMode) {
