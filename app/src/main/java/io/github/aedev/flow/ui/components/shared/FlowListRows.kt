@@ -118,6 +118,7 @@ fun FlowNavRow(
     stateDescription: String? = null,
     supportingContent: (@Composable () -> Unit)? = null,
     titleBadge: Boolean = false,
+    containerColor: Color? = null,
 ) {
     val trailing: (@Composable () -> Unit)? =
         if (trailingContent != null) {
@@ -158,7 +159,7 @@ fun FlowNavRow(
         supportingContent = supportingContent ?: rowSupportingContent(supportingText),
         leadingContent = leadingContent ?: rowLeadingContent(leadingIcon, leadingPainter),
         trailingContent = trailing,
-        colors = rowColors(shape = shape, showSelectedContainer = true, destructive = destructive),
+        colors = rowColors(shape = shape, showSelectedContainer = true, destructive = destructive, containerOverride = containerColor),
         contentPadding = rowPadding(shape, NavRowVerticalPadding),
     ) {
         FlowBadgedTitle(title = title, badge = titleBadge)
@@ -293,8 +294,9 @@ private fun rowColors(
     shape: Shape,
     showSelectedContainer: Boolean,
     destructive: Boolean = false,
+    containerOverride: Color? = null,
 ): ListItemColors {
-    val container = groupedContainerColor(shape)
+    val container = containerOverride ?: groupedContainerColor(shape)
     val colors = MaterialTheme.colorScheme
     return ListItemDefaults.segmentedColors(
         containerColor = container,
