@@ -20,7 +20,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -30,7 +29,6 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.music.DownloadedTrack
 import io.github.aedev.flow.data.music.model.MusicTrack
-import io.github.aedev.flow.data.stats.RecapPeriod
 import io.github.aedev.flow.data.video.DownloadedVideo
 import io.github.aedev.flow.ui.OnTabReselected
 import io.github.aedev.flow.ui.components.layout.flowBottomContentPadding
@@ -41,12 +39,9 @@ import io.github.aedev.flow.ui.components.library.LibrarySection
 import io.github.aedev.flow.ui.components.shared.FlowEmptyState
 import io.github.aedev.flow.ui.components.shared.FlowMaxContentWidth
 import io.github.aedev.flow.ui.components.shared.MediaKind
-import io.github.aedev.flow.ui.components.stats.RecapEntryCard
-import java.time.format.TextStyle
 
 private val ListVerticalPadding = 12.dp
 private val ShelfSpacing = 24.dp
-private val RecapCardPadding = 16.dp
 
 @Composable
 fun LibraryScreen(
@@ -75,10 +70,8 @@ fun LibraryScreen(
     val shelfPreviewsEnabled by viewModel.shelfPreviewsEnabled.collectAsStateWithLifecycle()
     val separatePlaylistKinds by viewModel.separatePlaylistKinds.collectAsStateWithLifecycle()
     val isLibraryEmpty by viewModel.isLibraryEmpty.collectAsStateWithLifecycle()
-    val recapReady by viewModel.recapReady.collectAsStateWithLifecycle()
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
     val hiddenSections by viewModel.hiddenSections.collectAsStateWithLifecycle()
-    val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
     OnTabReselected(FlowTab.Library.route) { listState.animateScrollToItem(0) }
     val openSection: (LibrarySection) -> Unit = { section ->
@@ -117,28 +110,6 @@ fun LibraryScreen(
             contentPadding = PaddingValues(top = ListVerticalPadding, bottom = flowBottomContentPadding(ListVerticalPadding)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
-            item(key = "recap", contentType = "recap") {
-                RecapEntryCard(
-                    readyLabel =
-                        when (val ready = recapReady) {
-                            is RecapPeriod.Month -> "${ready.month.month.getDisplayName(
-                                TextStyle.FULL_STANDALONE,
-                                locale,
-                            )} ${ready.month.year}"
-
-                            is RecapPeriod.Year -> ready.year.toString()
-
-                            else -> null
-                        },
-                    onOpen = {
-                        val period = recapReady
-                        viewModel.onRecapHandled()
-                        onOpenRecap(period)
-                    },
-                    onDismiss = viewModel::onRecapHandled,
-                    modifier = Modifier.padding(horizontal = RecapCardPadding),
-                )
-            }
             val hidden = hiddenSections ?: return@LazyColumn
             val contentSections = visibleContentSections(hidden, separatePlaylistKinds, shortsEnabled)
             val settingsSections = visibleSettingsSections(hidden, notesEnabled = notesCount != null)

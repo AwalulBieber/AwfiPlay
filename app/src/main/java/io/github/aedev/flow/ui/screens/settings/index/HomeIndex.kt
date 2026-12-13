@@ -18,15 +18,6 @@ internal object HomeIndex {
             destination = home,
             availability = SettingAvailability.GithubOnly,
         )
-    val support =
-        SettingEntry(
-            key = "home.support",
-            title = R.string.settings_item_support,
-            summary = R.string.settings_item_support_subtitle,
-            section = R.string.settings_header_about,
-            destination = home,
-        )
-
     /** Only standalone actions remain here; AwfiPlay settings pages are indexed separately. */
-    val all = listOf(checkForUpdates, support)
+    val all = listOf(checkForUpdates)
 }
