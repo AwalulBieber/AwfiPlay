@@ -36,17 +36,21 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Create temporary signing key
+        shell: bash
         run: |
+          password="$(openssl rand -hex 24)"
           keytool -genkeypair -v \
             -keystore release.keystore \
-            -storepass "${{ secrets.GITHUB_TOKEN }}" \
+            -storepass "$password" \
             -alias awfiplay-temporary \
-            -keypass "${{ secrets.GITHUB_TOKEN }}" \
+            -keypass "$password" \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=AwfiPlay Temporary Build, OU=Development, O=AwfiPlay, L=Unknown, S=Unknown, C=ID"
-          echo "STORE_PASSWORD=${{ secrets.GITHUB_TOKEN }}" >> "$GITHUB_ENV"
-          echo "KEY_ALIAS=awfiplay-temporary" >> "$GITHUB_ENV"
-          echo "KEY_PASSWORD=${{ secrets.GITHUB_TOKEN }}" >> "$GITHUB_ENV"
+          {
+            echo "STORE_PASSWORD=$password"
+            echo "KEY_ALIAS=awfiplay-temporary"
+            echo "KEY_PASSWORD=$password"
+          } >> "$GITHUB_ENV"
 
       - name: Build GitHub Release APK
         run: |
