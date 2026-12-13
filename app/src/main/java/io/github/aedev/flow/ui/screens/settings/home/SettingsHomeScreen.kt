@@ -10,6 +10,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,6 +25,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -97,17 +99,27 @@ internal fun SettingsHomeScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
         header = {
-            FlowSearchField(
-                query = query,
-                onQueryChange = viewModel::updateQuery,
-                placeholder = stringResource(R.string.ui_search_settings),
-                onClear = { viewModel.updateQuery("") },
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            Surface(
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .padding(bottom = SearchFieldBottomPadding),
-            )
+                shape = RoundedCornerShape(22.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.12f),
+                ),
+            ) {
+                FlowSearchField(
+                    query = query,
+                    onQueryChange = viewModel::updateQuery,
+                    placeholder = stringResource(R.string.ui_search_settings),
+                    onClear = { viewModel.updateQuery("") },
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         },
     ) {
         if (query.isNotBlank()) {
