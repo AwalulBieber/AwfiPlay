@@ -159,15 +159,23 @@ fun HomeScreen(
             header = {
                 FlowTopBar(
                     title = {
-                        Text(
-                            stringResource(R.string.app_name_uppercase),
-                            modifier = logoClicks,
-                            style =
-                                MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = 0.sp,
-                                ),
-                        )
+                        Column {
+                            Text(
+                                stringResource(R.string.app_name_uppercase),
+                                modifier = logoClicks,
+                                style =
+                                    MaterialTheme.typography.titleLarge.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                        letterSpacing = 0.sp,
+                                    ),
+                            )
+                            Text(
+                                stringResource(R.string.app_tagline),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                letterSpacing = 0.15.sp,
+                            )
+                        }
                     },
                     leading =
                         if (showAppLogoIcon) {
