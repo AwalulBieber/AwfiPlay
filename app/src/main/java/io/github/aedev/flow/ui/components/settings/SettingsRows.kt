@@ -52,6 +52,7 @@ fun SettingsGroupScope.switch(
         leadingPainter = iconRes?.let { painterResource(it) },
         shape = shape,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
@@ -78,6 +79,7 @@ fun SettingsGroupScope.switch(
         leadingPainter = iconRes?.let { painterResource(it) },
         shape = shape,
         titleBadge = entry.isNew(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
     )
 }
 
