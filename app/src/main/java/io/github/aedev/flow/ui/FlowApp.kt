@@ -170,19 +170,10 @@ fun FlowApp(
         PendingSlice.await()
         LinkedCatchUp.await()
         DeepFlowManager.initialize(context)
-        val bypass = activity?.intent?.getBooleanExtra(MainActivity.EXTRA_BENCHMARK_BYPASS_ONBOARDING, false) == true
-        // A viewer who is past onboarding never waits for the engine here; everyone else asks it (#1301).
-        needsOnboarding =
-            when {
-                bypass || preferences.onboardingDone.first() -> {
-                    false
-                }
-
-                else -> {
-                    FlowNeuroEngine.initialize(context)
-                    FlowNeuroEngine.needsOnboarding().also { preferences.setOnboardingDone(!it) }
-                }
-            }
+        // AwfiPlay skips Flow's first-run setup entirely. Start directly on the selected home tab.
+        // Mark setup as complete so the onboarding flow cannot appear on a later launch either.
+        preferences.setOnboardingDone(true)
+        needsOnboarding = false
         onStartDestinationKnown()
     }
 
