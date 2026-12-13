@@ -86,7 +86,7 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val preferences = remember(context) { PlayerPreferences(context) }
     val topBarHideOnScroll by preferences.topBarHideOnScroll.collectAsStateWithLifecycle(initialValue = true)
-    val homeViewMode by preferences.homeViewMode.collectAsStateWithLifecycle(initialValue = HomeViewMode.GRID)
+    val homeViewMode by preferences.homeViewMode.collectAsStateWithLifecycle(initialValue = HomeViewMode.LIST)
     val homeFeedColumns by preferences.homeFeedColumns.collectAsStateWithLifecycle(initialValue = HomeFeedColumns.AUTO)
     val homeFeedEnabled by preferences.homeFeedEnabled.collectAsStateWithLifecycle(initialValue = true)
     val refreshHomeOnReselect by preferences.refreshHomeOnReselect.collectAsStateWithLifecycle(initialValue = true)
@@ -192,15 +192,6 @@ fun HomeScreen(
                         }
                     },
                 )
-                if (homeFeedEnabled && chips.chips.size > 1) {
-                    HomeChipRow(
-                        state = chips,
-                        onSelect = { key ->
-                            coroutineScope.launch { headerState.show(headerSpec) }
-                            viewModel.selectChip(key)
-                        },
-                    )
-                }
             },
         ) { topPadding ->
             ResettableHomePullToRefreshBox(
