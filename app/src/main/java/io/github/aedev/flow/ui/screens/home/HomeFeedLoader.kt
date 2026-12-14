@@ -346,9 +346,12 @@ internal class HomeFeedLoader(
                     val sourceById = mix.sourceMix.items.associate { it.video.id to it.source }
                     val seedTitles = relatedSeedTitles(lanes.relatedCandidates, relatedFetch.seedInputs, session.relatedPickIds)
                     val searches = queriesById(discoveryPairs)
+                    // Smart Feed: apply the viewer's latest learned taste to the combined
+                    // candidate pool, not only to each source lane independently.
+                    val smartRanked = FlowNeuroEngine.rank(finalMix, userSubs, trace = trace).restingLast(cooled)
                     val laidOut =
                         rhythmBySource(
-                            finalMix,
+                            smartRanked,
                             isSubscribed = { it.channelId in userSubs },
                             sourceOf = { sourceById[it.id] },
                             keepTop = mix.freshAdded,
