@@ -42,8 +42,7 @@ object LoadControlFactory {
 
     /**
      * Main video player: stored user preferences, re-capped against what this device's heap can
-     * afford. The caps are applied at read time because a combination saved as valid on one device
-     * can exceed the budget on another.
+     * afford. Physical RAM catches nominal 2 GB phones which don't expose Android's low-RAM flag.
      */
     fun forVideo(
         context: Context,
@@ -54,7 +53,15 @@ object LoadControlFactory {
     ): DefaultLoadControl {
         val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         val memoryClassMb = activityManager?.memoryClass ?: 256
-        val budget = videoBudget(memoryClassMb, isLowRamDevice = activityManager?.isLowRamDevice == true, requestedMaxMs = maxMs)
+        val memoryInfo = ActivityManager.MemoryInfo()
+        activityManager?.getMemoryInfo(memoryInfo)
+        val budget =
+            videoBudget(
+                memoryClassMb,
+                isLowRamDevice = activityManager?.isLowRamDevice == true,
+                requestedMaxMs = maxMs,
+                totalRamBytes = memoryInfo.totalMem,
+            )
 
         val buffers =
             BufferDurations.sanitize(
@@ -70,7 +77,7 @@ object LoadControlFactory {
             TAG,
             "Buffer config: min=${buffers.minMs}ms, max=${buffers.maxMs}ms, playback=${buffers.playbackMs}ms, " +
                 "rebuffer=${buffers.rebufferMs}ms, target=${budget.targetBufferBytes / 1024 / 1024}MB, " +
-                "back=${budget.backBufferMs}ms, heap=${memoryClassMb}MB",
+                "back=${budget.backBufferMs}ms, heap=${memoryClassMb}MB, ram=${memoryInfo.totalMem / BYTES_PER_MB}MB",
         )
         videoBufferSummary = "min=${buffers.minMs}ms target=${budget.targetBufferBytes / BYTES_PER_MB}MB"
         videoTargetBufferBytes = budget.targetBufferBytes
@@ -105,17 +112,16 @@ object LoadControlFactory {
     )
 
     /**
-     * The stock profiles keep the byte targets they always had, so default playback holds no more
-     * memory than before. Only a Custom max longer than every profile raises the byte target to a
-     * share of the heap, which is what lets a 120 s or 180 s choice take effect (#1438). A device
-     * Android flags as low-RAM never gets more than 18 s.
+     * Stock profiles keep their existing byte targets. Devices identified as low-RAM by Android,
+     * heap size, or physical RAM use the smallest buffer and no back buffer.
      */
     internal fun videoBudget(
         memoryClassMb: Int,
         isLowRamDevice: Boolean,
         requestedMaxMs: Int,
+        totalRamBytes: Long = 0L,
     ): VideoBudget {
-        val isLowMemoryDevice = DeviceTier.isSmall(memoryClassMb, isLowRamDevice)
+        val isLowMemoryDevice = DeviceTier.isSmall(memoryClassMb, isLowRamDevice, totalRamBytes)
         val isConstrainedHeap = isLowMemoryDevice || memoryClassMb <= 384
         val tierBytes =
             when {
@@ -123,7 +129,7 @@ object LoadControlFactory {
                 isConstrainedHeap -> PlayerConfig.MID_MEMORY_MAIN_TARGET_BUFFER_BYTES
                 else -> PlayerConfig.MAIN_TARGET_BUFFER_BYTES
             }
-        val wantsLongBuffer = !isLowRamDevice && requestedMaxMs > StockMaxBufferMs
+        val wantsLongBuffer = !isLowRamDevice && !isLowMemoryDevice && requestedMaxMs > StockMaxBufferMs
         val longBufferDivisor =
             if (isLowMemoryDevice) PlayerConfig.SMALL_HEAP_LONG_BUFFER_HEAP_DIVISOR else PlayerConfig.LONG_BUFFER_HEAP_DIVISOR
         val longBufferBytes =
@@ -133,7 +139,7 @@ object LoadControlFactory {
         return VideoBudget(
             maxSafeMinMs =
                 if (isLowMemoryDevice) PlayerConfig.LOW_MEMORY_MAX_SAFE_MAIN_MIN_BUFFER_MS else PlayerConfig.MAX_SAFE_MAIN_MIN_BUFFER_MS,
-            maxSafeMaxMs = if (isLowRamDevice) PlayerConfig.LOW_MEMORY_MAX_SAFE_MAIN_BUFFER_MS else PlayerConfig.MAX_SAFE_MAIN_BUFFER_MS,
+            maxSafeMaxMs = if (isLowRamDevice || isLowMemoryDevice) PlayerConfig.LOW_MEMORY_MAX_SAFE_MAIN_BUFFER_MS else PlayerConfig.MAX_SAFE_MAIN_BUFFER_MS,
             targetBufferBytes = if (wantsLongBuffer) maxOf(tierBytes, longBufferBytes) else tierBytes,
             backBufferMs = if (isConstrainedHeap) PlayerConfig.LOW_MEMORY_BACK_BUFFER_DURATION_MS else PlayerConfig.BACK_BUFFER_DURATION_MS,
         )
@@ -156,8 +162,8 @@ object LoadControlFactory {
 
     /**
      * Music: a low playback threshold gets the first note out quickly. With [wholeSong] the song loads
-     * to its end and what has played is kept, both inside one byte cap, so a seek either way stays in
-     * memory (#2167). Without it, the lean 30 s window with no back buffer.
+     * to its end and what has played is kept, both inside one byte cap, so a seek either way stays
+     * in memory (#2167). Without it, the lean 30 s window with no back buffer.
      */
     fun forMusic(wholeSong: Boolean = false): DefaultLoadControl =
         build(
