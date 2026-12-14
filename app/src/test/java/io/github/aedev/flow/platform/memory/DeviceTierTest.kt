@@ -10,9 +10,15 @@ class DeviceTierTest {
     }
 
     @Test
-    fun `the 192 MB and 256 MB heaps most devices report are not`() {
-        assertThat(DeviceTier.isSmall(memoryClassMb = 192, isLowRamDevice = false)).isFalse()
-        assertThat(DeviceTier.isSmall(memoryClassMb = 256, isLowRamDevice = false)).isFalse()
+    fun `the 192 MB and 256 MB heaps most devices report are not small without low physical RAM`() {
+        assertThat(DeviceTier.isSmall(memoryClassMb = 192, isLowRamDevice = false, totalRamBytes = 4_000L * MB)).isFalse()
+        assertThat(DeviceTier.isSmall(memoryClassMb = 256, isLowRamDevice = false, totalRamBytes = 4_000L * MB)).isFalse()
+    }
+
+    @Test
+    fun `a nominal 2 GB phone is small even when Android does not set the low-RAM flag`() {
+        assertThat(DeviceTier.isSmall(memoryClassMb = 256, isLowRamDevice = false, totalRamBytes = 1_800L * MB)).isTrue()
+        assertThat(DeviceTier.isSmall(memoryClassMb = 384, isLowRamDevice = false, totalRamBytes = 2_400L * MB)).isTrue()
     }
 
     @Test
