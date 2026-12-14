@@ -38,18 +38,19 @@ internal class NeuroDiscovery(
 ) {
     companion object {
         /** What Home searches before anything is learned or picked; never recorded as learned (#907). */
-        val STARTER_QUERIES = listOf(
-            "Windah Basudara",
-            "Nadia Omara",
-            "MiawAug",
-            "RJL 5",
-            "podcast Indonesia",
-            "komedi Indonesia",
-            "dokumenter sejarah Indonesia",
-            "eksperimen sains",
-            "teknologi terbaru",
-            "musik Indonesia",
-        )
+        val STARTER_QUERIES =
+            listOf(
+                "Windah Basudara",
+                "Nadia Omara",
+                "MiawAug",
+                "RJL 5",
+                "podcast Indonesia",
+                "komedi Indonesia",
+                "dokumenter sejarah Indonesia",
+                "eksperimen sains",
+                "teknologi terbaru",
+                "musik Indonesia",
+            )
 
         /**
          * Fills a thin personalized search set with broad starter topics. Starter queries are
