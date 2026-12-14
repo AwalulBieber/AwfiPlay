@@ -50,6 +50,27 @@ internal class NeuroDiscovery(
             "teknologi terbaru",
             "musik Indonesia",
         )
+
+        /**
+         * Fills a thin personalized search set with broad starter topics. Starter queries are
+         * deliberately not persisted as learned interests; they only keep Home varied.
+         */
+        internal fun addStarterCoverage(
+            personalized: List<String>,
+            blockedTopics: Set<String>,
+            minimumSize: Int = 5,
+        ): List<String> {
+            val blocked = blockedTopics.map { it.lowercase() }
+            val seen = personalized.mapTo(HashSet()) { it.lowercase() }
+            val additions = STARTER_QUERIES
+                .filter { query ->
+                    query.lowercase() !in seen &&
+                        blocked.none { term -> term.isNotBlank() && query.lowercase().contains(term) }
+                }
+                .shuffled()
+                .take((minimumSize - personalized.size).coerceAtLeast(0))
+            return personalized + additions
+        }
         private const val SPECIFIC_QUERY_MAX_WORDS = 4
         private const val QUERY_MIN_SPECIFICITY = 0.65
 
