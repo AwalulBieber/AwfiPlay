@@ -5,6 +5,7 @@ import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsTarget
 import io.github.aedev.flow.ui.screens.equalizer.EqualizerScreen
 import io.github.aedev.flow.ui.screens.settings.about.AboutScreen
+import io.github.aedev.flow.ui.screens.settings.about.DonationsScreen
 import io.github.aedev.flow.ui.screens.settings.appearance.AppearanceScreen
 import io.github.aedev.flow.ui.screens.settings.appearance.DateTimeScreen
 import io.github.aedev.flow.ui.screens.settings.appearance.FontScreen
@@ -216,6 +217,10 @@ internal fun SettingsDetail(
 
         SettingsDestination.ABOUT -> {
             AboutScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+        }
+
+        SettingsDestination.DONATIONS -> {
+            DonationsScreen(onNavigateBack = { onBack?.invoke() })
         }
 
         SettingsDestination.REMOTE_GUIDE -> {
