@@ -38,7 +38,18 @@ internal class NeuroDiscovery(
 ) {
     companion object {
         /** What Home searches before anything is learned or picked; never recorded as learned (#907). */
-        val STARTER_QUERIES = listOf("Music", "Science", "Technology", "Education", "Nature")
+        val STARTER_QUERIES = listOf(
+            "Windah Basudara",
+            "Nadia Omara",
+            "MiawAug",
+            "RJL 5",
+            "podcast Indonesia",
+            "komedi Indonesia",
+            "dokumenter sejarah Indonesia",
+            "eksperimen sains",
+            "teknologi terbaru",
+            "musik Indonesia",
+        )
         private const val SPECIFIC_QUERY_MAX_WORDS = 4
         private const val QUERY_MIN_SPECIFICITY = 0.65
 
