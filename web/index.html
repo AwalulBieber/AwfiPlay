@@ -21,43 +21,63 @@
 <div class="heading"><h2 id="feedTitle">Direkomendasikan untukmu</h2><small id="count"></small></div><section class="grid" id="grid"></section><footer>AwfiPlay Web · Data tontonan dan daftar simpanan tersimpan di perangkat ini.</footer></main>
 <section class="player" id="player" aria-label="Pemutar video"><div class="playerbar"><a class="brand" href="./"><span class="mark">A</span>AwfiPlay</a><button class="close" id="close">✕ Tutup pemutar</button></div><div class="playlayout"><div><div class="frame"><iframe id="frame" title="Pemutar video AwfiPlay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><h2 id="playTitle">Sedang diputar</h2><p id="playMeta">Pemutaran menggunakan YouTube Embed. Ketersediaan video mengikuti izin dan kebijakan sumber aslinya.</p><div class="player-actions"><button class="tiny" id="saveCurrent">＋ Simpan ke Koleksi</button><a class="tiny" id="openSource" target="_blank" rel="noopener">Buka sumber video ↗</a></div></div><aside class="recommend"><h3>Lanjut jelajahi</h3><p>Putar video lain atau simpan video untuk ditonton nanti. Daftar tersimpan secara lokal di perangkat ini.</p><button id="backHome">Jelajahi video</button></aside></div></section>
 <script>
-const data=[
-{id:"jfKfPfyJRdk",title:"lofi hip hop radio — beats to relax / study to",channel:"Lofi Girl",views:"18 rb",age:"live",duration:"LIVE",category:"Musik",avatar:"L"},
-{id:"kJQP7kiw5Fk",title:"Luis Fonsi — Despacito ft. Daddy Yankee",channel:"Luis Fonsi",views:"8,6 M",age:"8 tahun lalu",duration:"4:42",category:"Musik",avatar:"L"},
-{id:"aqz-KE-bpKQ",title:"Big Buck Bunny — Open Movie",channel:"Blender",views:"42 jt",age:"12 tahun lalu",duration:"9:56",category:"Animasi",avatar:"B"},
-{id:"ScMzIvxBSi4",title:"Relaxing nature sounds — peaceful forest",channel:"Nature Sounds",views:"2,1 jt",age:"1 tahun lalu",duration:"1:00:00",category:"Alam",avatar:"N"},
-{id:"ysz5S6PUM-U",title:"Sintel — Blender Open Movie",channel:"Blender",views:"6,8 jt",age:"14 tahun lalu",duration:"14:48",category:"Animasi",avatar:"B"},
-{id:"M7lc1UVf-VE",title:"YouTube player demo — video playback",channel:"YouTube Developers",views:"900 rb",age:"5 tahun lalu",duration:"1:00",category:"Teknologi",avatar:"Y"},
-{id:"dQw4w9WgXcQ",title:"Rick Astley — Never Gonna Give You Up",channel:"Rick Astley",views:"1,6 M",age:"15 tahun lalu",duration:"3:33",category:"Musik",avatar:"R"}
-];
-const categories=["Semua","Musik","Gaming","Animasi","Alam","Teknologi","Live"];
+const data=[];
+const categories=["Semua","Musik","Video"];
 const $=id=>document.getElementById(id);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
-let active="Semua",query="",section="Beranda",current=null,history=read("awfiplay-history"),saved=read("awfiplay-saved");
+let active="Semua",query="",section="Beranda",current=null,history=read("awfiplay-history"),saved=read("awfiplay-saved"),liveItems=[],loading=false,apiError="";
 $("chips").innerHTML=categories.map((c,i)=>'<button class="chip '+(i===0?"on":"")+'" data-category="'+c+'">'+c+'</button>').join("");
-function card(v){const isSaved=saved.includes(v.id);return '<article class="card"><div class="thumb" data-video="'+v.id+'" role="button" tabindex="0" aria-label="Putar '+v.title+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt=""><span class="duration">'+v.duration+'</span></div><div class="meta"><span class="avatar">'+v.avatar+'</span><div><h3>'+v.title+'</h3><p>'+v.channel+'</p><p>'+v.views+' tayangan · '+v.age+'</p></div></div><div class="card-actions"><button class="tiny '+(isSaved?"saved":"")+'" data-save="'+v.id+'">'+(isSaved?"✓ Tersimpan":"＋ Tonton nanti")+'</button></div></article>'}
-function render(){let list=data.filter(v=>(active==="Semua"||v.category===active||(active==="Live"&&v.duration==="LIVE"))&&(!query||(v.title+" "+v.channel).toLowerCase().includes(query.toLowerCase())));
-if(section==="Musik")list=list.filter(v=>v.category==="Musik");
-if(section==="Koleksi")list=data.filter(v=>saved.includes(v.id));
-if(section==="Histori")list=history.map(id=>data.find(v=>v.id===id)).filter(Boolean);
-if(section==="Subscription")list=[];
-$("grid").innerHTML=list.map(card).join("")||'<div class="empty">'+(section==="Subscription"?"Subscription memerlukan akun dan layanan sinkronisasi. Fitur akun belum diaktifkan.":section==="Koleksi"?"Belum ada video tersimpan. Tekan “Tonton nanti” pada video.":section==="Histori"?"Riwayat tontonanmu masih kosong.":"Tidak ada hasil yang cocok.")+'</div>';
-$("count").textContent=list.length+" video";
+function card(v){
+ const isSaved=saved.includes(v.id);
+ const thumb=v.thumbnail||("https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg");
+ const avatar=((v.channel||"A").trim()[0]||"A").toUpperCase();
+ return '<article class="card"><div class="thumb" data-video="'+v.id+'" role="button" tabindex="0" aria-label="Putar '+v.title+'"><img loading="lazy" src="'+thumb+'" alt=""><span class="duration">'+(v.duration||"Video")+'</span></div><div class="meta"><span class="avatar">'+avatar+'</span><div><h3>'+v.title+'</h3><p>'+(v.channel||"YouTube")+'</p><p>'+(v.views||"")+'</p></div></div><div class="card-actions"><button class="tiny '+(isSaved?"saved":"")+'" data-save="'+v.id+'">'+(isSaved?"✓ Tersimpan":"＋ Tonton nanti")+'</button></div></article>';
 }
-const shorts=[data[2],data[4],data[3]];
-$("shorts").innerHTML=shorts.map(v=>'<div class="short" data-video="'+v.id+'" role="button" tabindex="0"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt=""><b>'+v.title+'</b></div>').join("");
-function play(id){const v=data.find(x=>x.id===id);if(!v)return;current=v;history=[id,...history.filter(x=>x!==id)].slice(0,80);localStorage.setItem("awfiplay-history",JSON.stringify(history));$("frame").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";$("playTitle").textContent=v.title;$("playMeta").textContent=v.channel+" · "+v.views+" tayangan · Pemutaran dari YouTube Embed.";$("openSource").href="https://www.youtube.com/watch?v="+id;$("saveCurrent").textContent=saved.includes(id)?"✓ Tersimpan":"＋ Simpan ke Koleksi";$("player").classList.add("show");document.body.style.overflow="hidden"}
+function render(){
+ let list=liveItems;
+ if(active==="Musik"||section==="Musik")list=list.filter(v=>v.category==="Musik");
+ if(active==="Video")list=list.filter(v=>v.category!=="Musik");
+ if(section==="Koleksi")list=list.filter(v=>saved.includes(v.id));
+ if(section==="Histori")list=list.filter(v=>history.includes(v.id));
+ if(section==="Subscription")list=[];
+ $("grid").innerHTML=loading?'<div class="empty">Mengambil hasil langsung dari YouTube…</div>':apiError?'<div class="empty">'+apiError+'</div>':list.map(card).join("")||'<div class="empty">'+(section==="Subscription"?"Subscription belum tersambung ke akun.":section==="Koleksi"?"Belum ada video tersimpan.":"Belum ada hasil. Coba cari judul atau nama channel.")+'</div>';
+ $("count").textContent=list.length+" hasil";
+}
+async function loadSearch(term,type="video"){
+ query=term;loading=true;apiError="";render();
+ try{
+  const response=await fetch("/api/youtube?q="+encodeURIComponent(term)+"&type="+type);
+  const payload=await response.json();
+  if(!response.ok)throw new Error(payload.error||"Pencarian gagal.");
+  liveItems=payload.items||[];
+  if(!liveItems.length)apiError="YouTube tidak mengembalikan hasil untuk pencarian ini.";
+ }catch(error){apiError=error.message||"Gagal menghubungi layanan YouTube."}
+ finally{loading=false;render()}
+}
+$("shortSection").style.display="none";
+function play(id){const v=liveItems.find(x=>x.id===id);if(!v)return;current=v;history=[id,...history.filter(x=>x!==id)].slice(0,80);localStorage.setItem("awfiplay-history",JSON.stringify(history));$("frame").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";$("playTitle").textContent=v.title;$("playMeta").textContent=v.channel+" · "+v.views+" tayangan · Pemutaran dari YouTube Embed.";$("openSource").href="https://www.youtube.com/watch?v="+id;$("saveCurrent").textContent=saved.includes(id)?"✓ Tersimpan":"＋ Simpan ke Koleksi";$("player").classList.add("show");document.body.style.overflow="hidden"}
 function closePlayer(){$("player").classList.remove("show");$("frame").src="";document.body.style.overflow="";current=null}
-function setSection(next){section=next;document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x.dataset.section===next));$("welcome").textContent=next==="Beranda"?"Jelajahi yang menarik":next;$("shortSection").style.display=next==="Shorts"||next==="Beranda"?"block":"none";$("chips").style.display=next==="Beranda"||next==="Musik"?"flex":"none";$("feedTitle").textContent=next==="Musik"?"Pilihan musik":next==="Koleksi"?"Tonton nanti":next==="Histori"?"Histori tontonan":next==="Subscription"?"Subscription":"Direkomendasikan untukmu";if(next==="Musik")active="Musik";else active="Semua";render()}
+function setSection(next){
+ section=next;
+ document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x.dataset.section===next));
+ $("welcome").textContent=next==="Beranda"?"Jelajahi yang menarik":next;
+ $("shortSection").style.display="none";
+ $("chips").style.display=next==="Beranda"||next==="Musik"?"flex":"none";
+ $("feedTitle").textContent=next==="Musik"?"Pilihan musik":next==="Koleksi"?"Tonton nanti":next==="Histori"?"Histori tontonan":next==="Subscription"?"Subscription":"Hasil dari YouTube";
+ active=next==="Musik"?"Musik":"Semua";
+ if(next==="Beranda")loadSearch("trending videos Indonesia","video");
+ else if(next==="Musik")loadSearch("lagu populer Indonesia","music");
+ else render();
+}
 document.addEventListener("click",e=>{const cat=e.target.closest("[data-category]");if(cat){active=cat.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===cat));render();return}
 const save=e.target.closest("[data-save]");if(save){const id=save.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[id,...saved];localStorage.setItem("awfiplay-saved",JSON.stringify(saved));render();return}
 const item=e.target.closest("[data-video]");if(item){play(item.dataset.video);return}
 const nav=e.target.closest("[data-section]");if(nav)setSection(nav.dataset.section)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-video]")){e.preventDefault();play(e.target.dataset.video)}if(e.key==="Escape")closePlayer()});
-$("search").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();section="Beranda";setSection("Beranda");$("welcome").textContent=query?"Hasil pencarian":"Jelajahi yang menarik";render()});
+$("search").addEventListener("submit",e=>{e.preventDefault();const term=$("q").value.trim();if(!term)return;section="Beranda";document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x.dataset.section==="Beranda"));$("welcome").textContent="Hasil pencarian";$("shortSection").style.display="none";$("chips").style.display="flex";loadSearch(term,"video")});query=$("q").value.trim();section="Beranda";setSection("Beranda");$("welcome").textContent=query?"Hasil pencarian":"Jelajahi yang menarik";render()});
 $("saveCurrent").onclick=()=>{if(!current)return;const id=current.id;saved=saved.includes(id)?saved.filter(x=>x!==id):[id,...saved];localStorage.setItem("awfiplay-saved",JSON.stringify(saved));$("saveCurrent").textContent=saved.includes(id)?"✓ Tersimpan":"＋ Simpan ke Koleksi";render()};
 $("close").onclick=closePlayer;$("backHome").onclick=()=>{closePlayer();setSection("Beranda")};$("profile").onclick=()=>alert("AwfiPlay Web saat ini berjalan dalam mode tamu. Riwayat dan Koleksi disimpan di perangkat ini.");
-render();
+loadSearch("trending videos Indonesia","video");
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
 </body></html>
