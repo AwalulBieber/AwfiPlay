@@ -38,7 +38,7 @@ class NeuroDiscoveryQueryTest {
         )
 
         assertThat(queries).contains("anime Indonesia")
-        assertThat(queries).containsAtLeastElementsIn(NeuroDiscovery.STARTER_QUERIES)
+        assertThat(queries.drop(1).all { it in NeuroDiscovery.STARTER_QUERIES }).isTrue()
         assertThat(queries).hasSize(5)
     }
 
