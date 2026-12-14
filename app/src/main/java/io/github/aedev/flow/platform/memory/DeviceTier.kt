@@ -8,8 +8,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Whether this device's app heap is small (#2204): under 192 MB, as on 128 MB TVs, or a device
- * Android flags as low-RAM. Read once; the heap size of a process never changes.
+ * Whether this device's app heap is small. Phones sold with 2 GB RAM often report a 192–256 MB
+ * app heap and do not set Android's low-RAM flag, so physical RAM is considered as well.
  */
 @Singleton
 class DeviceTier
@@ -19,7 +19,13 @@ class DeviceTier
     ) {
         val isSmallHeap: Boolean =
             (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager).let { manager ->
-                isSmall(memoryClassMb = manager?.memoryClass ?: UNKNOWN_MEMORY_CLASS_MB, isLowRamDevice = manager?.isLowRamDevice == true)
+                val memoryInfo = ActivityManager.MemoryInfo()
+                manager?.getMemoryInfo(memoryInfo)
+                isSmall(
+                    memoryClassMb = manager?.memoryClass ?: UNKNOWN_MEMORY_CLASS_MB,
+                    isLowRamDevice = manager?.isLowRamDevice == true,
+                    totalRamBytes = memoryInfo.totalMem,
+                )
             }
 
         /** Watch responses kept for the videos in play: the playing one alone on a small heap. */
@@ -30,13 +36,18 @@ class DeviceTier
             const val SMALL_HEAP_WATCH_CACHE_ENTRIES = 1
             private const val UNKNOWN_MEMORY_CLASS_MB = 256
 
-            // A 2 GB TV reports 1.4 to 1.9 GB after the system's carve-outs, a 3 GB one about 2.8.
+            // Includes nominal 2 GB phones whose usable physical-memory report is below 2 GB.
+            private const val LOW_RAM_PHONE_MAX_BYTES = 2_560L * 1024 * 1024
             private const val LOW_END_TV_MAX_RAM_BYTES = 2_560L * 1024 * 1024
 
             fun isSmall(
                 memoryClassMb: Int,
                 isLowRamDevice: Boolean,
-            ): Boolean = isLowRamDevice || memoryClassMb < PlayerConfig.SMALL_HEAP_MB
+                totalRamBytes: Long = 0L,
+            ): Boolean =
+                isLowRamDevice ||
+                    memoryClassMb < PlayerConfig.SMALL_HEAP_MB ||
+                    totalRamBytes in 1..LOW_RAM_PHONE_MAX_BYTES
 
             /**
              * An older TV that never sets Android's low-RAM flag (#2311): 2 GB of RAM or less, or a
