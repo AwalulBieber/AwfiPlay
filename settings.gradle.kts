@@ -5,6 +5,10 @@ pluginManagement {
     repositories {
         google()
         maven {
+            name = "MavenCentralHuaweiMirror"
+            url = uri("https://repo.huaweicloud.com/repository/maven/")
+        }
+        maven {
             name = "MavenCentralGoogleMirror"
             url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
         }
@@ -17,6 +21,10 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        maven {
+            name = "MavenCentralHuaweiMirror"
+            url = uri("https://repo.huaweicloud.com/repository/maven/")
+        }
         maven {
             name = "MavenCentralGoogleMirror"
             url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
