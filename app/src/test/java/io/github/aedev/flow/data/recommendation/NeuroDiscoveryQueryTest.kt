@@ -30,6 +30,32 @@ class NeuroDiscoveryQueryTest {
     }
 
     @Test
+    fun `thin personalized results are supplemented with mixed starter topics`() {
+        val queries = NeuroDiscovery.addStarterCoverage(
+            personalized = listOf("anime Indonesia"),
+            blockedTopics = emptySet(),
+            minimumSize = 5,
+        )
+
+        assertThat(queries).contains("anime Indonesia")
+        assertThat(queries).containsAtLeastElementsIn(NeuroDiscovery.STARTER_QUERIES)
+        assertThat(queries).hasSize(5)
+    }
+
+    @Test
+    fun `starter coverage respects blocked topics and preserves personalized order`() {
+        val queries = NeuroDiscovery.addStarterCoverage(
+            personalized = listOf("teknologi android"),
+            blockedTopics = setOf("nadia", "musik"),
+            minimumSize = 5,
+        )
+
+        assertThat(queries.first()).isEqualTo("teknologi android")
+        assertThat(queries.none { it.contains("Nadia", ignoreCase = true) }).isTrue()
+        assertThat(queries.none { it.contains("musik", ignoreCase = true) }).isTrue()
+    }
+
+    @Test
     fun `a domain tag never reaches the search text`() {
         assertThat(discovery.sanitizeQuery("metal:music live set")).isEqualTo("metal live set")
     }
