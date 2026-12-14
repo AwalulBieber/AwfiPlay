@@ -14,7 +14,7 @@ import androidx.compose.ui.res.painterResource
 import io.github.aedev.flow.R
 
 /**
- * AwfiPlay's monochrome A-play mark. Keep the long-press affordance for the inherited
+ * AwfiPlay's monochrome Play mark. Keep the long-press affordance for the inherited
  * Deep Flow toggle, and never display Flow's original play-button branding.
  */
 @OptIn(ExperimentalFoundationApi::class)
