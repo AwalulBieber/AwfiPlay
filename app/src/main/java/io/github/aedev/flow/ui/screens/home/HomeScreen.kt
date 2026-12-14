@@ -90,7 +90,6 @@ fun HomeScreen(
     val homeFeedColumns by preferences.homeFeedColumns.collectAsStateWithLifecycle(initialValue = HomeFeedColumns.AUTO)
     val homeFeedEnabled by preferences.homeFeedEnabled.collectAsStateWithLifecycle(initialValue = true)
     val refreshHomeOnReselect by preferences.refreshHomeOnReselect.collectAsStateWithLifecycle(initialValue = true)
-    val showAppLogoIcon by preferences.showAppLogoIcon.collectAsStateWithLifecycle(initialValue = true)
     val deepFlowActive by preferences.deepFlowActive.collectAsStateWithLifecycle(initialValue = false)
 
     val gridStates = rememberHomeGridStates()
@@ -170,17 +169,6 @@ fun HomeScreen(
                                 ),
                         )
                     },
-                    leading =
-                        if (showAppLogoIcon) {
-                            {
-                                FlowHeaderLogoIcon(
-                                    isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(32.dp).then(logoClicks),
-                                )
-                            }
-                        } else {
-                            null
-                        },
                     actions = {
                         if (showSearchAction) {
                             IconButton(onClick = onSearchClick) {
