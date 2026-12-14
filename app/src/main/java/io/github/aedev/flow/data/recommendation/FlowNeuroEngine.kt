@@ -1857,11 +1857,12 @@ class FlowNeuroEngine internal constructor(
                 val learnedCandidates = candidates
                 // A weak/brand-new profile still gets a mixed YouTube-style feed instead of
                 // repeating one narrow learned topic. Hidden topics are respected.
-                candidates = NeuroDiscovery.addStarterCoverage(
-                    personalized = candidates,
-                    blockedTopics = blocked,
-                    minimumSize = 5,
-                )
+                candidates =
+                    NeuroDiscovery.addStarterCoverage(
+                        personalized = candidates,
+                        blockedTopics = blocked,
+                        minimumSize = 5,
+                    )
 
                 // ── Track used learned queries for future rotation; starter searches are never learned ──
                 val updatedRecentTokens =
