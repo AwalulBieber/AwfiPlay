@@ -25,7 +25,7 @@ const data=[];
 const categories=["Semua","Musik","Video"];
 const $=id=>document.getElementById(id);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
-let active="Semua",query="",section="Beranda",current=null,history=read("awfiplay-history"),saved=read("awfiplay-saved"),liveItems=[],loading=false,apiError="";
+let active="Semua",query="",section="Beranda",current=null,history=read("awfiplay-history"),saved=read("awfiplay-saved"),itemCache=read("awfiplay-items"),liveItems=[],loading=false,apiError="";
 $("chips").innerHTML=categories.map((c,i)=>'<button class="chip '+(i===0?"on":"")+'" data-category="'+c+'">'+c+'</button>').join("");
 function card(v){
  const isSaved=saved.includes(v.id);
@@ -37,10 +37,10 @@ function render(){
  let list=liveItems;
  if(active==="Musik"||section==="Musik")list=list.filter(v=>v.category==="Musik");
  if(active==="Video")list=list.filter(v=>v.category!=="Musik");
- if(section==="Koleksi")list=list.filter(v=>saved.includes(v.id));
- if(section==="Histori")list=list.filter(v=>history.includes(v.id));
- if(section==="Subscription")list=[];
- $("grid").innerHTML=loading?'<div class="empty">Mengambil hasil langsung dari YouTube…</div>':apiError?'<div class="empty">'+apiError+'</div>':list.map(card).join("")||'<div class="empty">'+(section==="Subscription"?"Subscription belum tersambung ke akun.":section==="Koleksi"?"Belum ada video tersimpan.":"Belum ada hasil. Coba cari judul atau nama channel.")+'</div>';
+ if(section==="Koleksi")list=saved.map(id=>itemCache.find(v=>v.id===id)).filter(Boolean);
+ if(section==="Histori")list=history.map(id=>itemCache.find(v=>v.id===id)).filter(Boolean);
+ if(section==="Shorts"||section==="Subscription")list=[];
+ $("grid").innerHTML=loading?'<div class="empty">Mengambil hasil langsung dari YouTube…</div>':apiError?'<div class="empty">'+apiError+'</div>':list.map(card).join("")||'<div class="empty">'+(section==="Subscription"?"Subscription belum tersambung ke akun.":section==="Shorts"?"Feed Shorts masih dalam proses adaptasi dari aplikasi Android.":section==="Koleksi"?"Belum ada video tersimpan.":"Belum ada hasil. Coba cari judul atau nama channel.")+'</div>';
  $("count").textContent=list.length+" hasil";
 }
 async function loadSearch(term,type="video"){
@@ -50,6 +50,8 @@ async function loadSearch(term,type="video"){
   const payload=await response.json();
   if(!response.ok)throw new Error(payload.error||"Pencarian gagal.");
   liveItems=payload.items||[];
+  itemCache=[...liveItems,...itemCache.filter(old=>!liveItems.some(v=>v.id===old.id))].slice(0,250);
+  localStorage.setItem("awfiplay-items",JSON.stringify(itemCache));
   if(!liveItems.length)apiError="YouTube tidak mengembalikan hasil untuk pencarian ini.";
  }catch(error){apiError=error.message||"Gagal menghubungi layanan YouTube."}
  finally{loading=false;render()}
