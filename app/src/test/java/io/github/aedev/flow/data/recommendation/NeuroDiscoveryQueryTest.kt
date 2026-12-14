@@ -14,6 +14,22 @@ class NeuroDiscoveryQueryTest {
     private val discovery = NeuroDiscovery(NeuroTopicCatalog.TOPIC_CATEGORIES, NeuroTokenizer())
 
     @Test
+    fun `cold start discovery covers Indonesian creators and mixed topics`() {
+        assertThat(NeuroDiscovery.STARTER_QUERIES).containsAtLeast(
+            "Windah Basudara",
+            "Nadia Omara",
+            "MiawAug",
+            "RJL 5",
+            "podcast Indonesia",
+            "komedi Indonesia",
+            "dokumenter sejarah Indonesia",
+            "eksperimen sains",
+            "teknologi terbaru",
+            "musik Indonesia",
+        )
+    }
+
+    @Test
     fun `a domain tag never reaches the search text`() {
         assertThat(discovery.sanitizeQuery("metal:music live set")).isEqualTo("metal live set")
     }
