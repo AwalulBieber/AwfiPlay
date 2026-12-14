@@ -1853,12 +1853,22 @@ class FlowNeuroEngine internal constructor(
                     if (awake.size >= 3) candidates = awake
                 }
 
-                // ── Track used queries for future rotation; fallback searches were never learned ──
+                // Keep learned-topic rotation separate from the broad starter searches below.
+                val learnedCandidates = candidates
+                // A weak/brand-new profile still gets a mixed YouTube-style feed instead of
+                // repeating one narrow learned topic. Hidden topics are respected.
+                candidates = NeuroDiscovery.addStarterCoverage(
+                    personalized = candidates,
+                    blockedTopics = blocked,
+                    minimumSize = 5,
+                )
+
+                // ── Track used learned queries for future rotation; starter searches are never learned ──
                 val updatedRecentTokens =
                     if (discoveryQueries.isEmpty()) {
                         brain.recentQueryTokens
                     } else {
-                        (brain.recentQueryTokens + candidates.map { tokenizer.tokenize(it).toSet() })
+                        (brain.recentQueryTokens + learnedCandidates.map { tokenizer.tokenize(it).toSet() })
                             .takeLast(NeuroScoring.RECENT_QUERY_TOKENS_MAX)
                     }
 
