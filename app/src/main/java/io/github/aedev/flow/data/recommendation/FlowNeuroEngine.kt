@@ -1818,7 +1818,9 @@ class FlowNeuroEngine internal constructor(
                         if (preferred.isNotEmpty()) {
                             preferred.shuffled().take(5)
                         } else {
-                            NeuroDiscovery.STARTER_QUERIES
+                            // Cold-start Home should feel like a fresh mixed YouTube feed on every refresh.
+                            // Search pages still rank their own results; only the starter-topic order rotates.
+                            NeuroDiscovery.STARTER_QUERIES.shuffled()
                         }
                     }
 
