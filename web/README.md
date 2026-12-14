@@ -1,6 +1,6 @@
 # AwfiPlay Web
 
-Responsive, installable web companion for AwfiPlay. This version lives in `web/` and does not modify the Android app.
+Responsive web companion for AwfiPlay. This version lives in `web/` and does not modify the Android app.
 
 ## Run locally
 
@@ -15,19 +15,19 @@ Open `http://localhost:8080`.
 
 ## Deploy
 
-Set your static hosting output/root directory to `web`. For Vercel, import this repository and set **Root Directory** to `web`; framework preset **Other**, build command empty, output directory `.`. For GitHub Pages, publish the `web/` directory using a Pages workflow or copy its contents to the Pages root.
+For Vercel, set **Root Directory** to `web`, framework preset **Other**, build command empty, output directory `.`. The `api/youtube.js` route is a Node.js serverless function.
 
-## Current scope
+## Connected functionality
 
-- Responsive monochrome interface for desktop, tablet, and mobile.
-- YouTube Embed playback for the sample video catalogue.
-- Local watch history and Watch Later collection (stored in this browser).
-- Installable PWA shell and cached app files for repeat/offline opening.
+- Search requests are sent through a server-side InnerTube adapter using the WEB client for videos and WEB_REMIX for music metadata.
+- Search results are normalized into a common card format and opened using YouTube's privacy-enhanced embed player.
+- Watch history and Watch Later are stored locally in this browser.
+- Responsive monochrome interface and installable PWA shell.
 
-## Important limitations
+## Current limitations
 
-- The home catalogue is sample data, not a live YouTube feed.
-- Search filters only the sample catalogue. Live YouTube search requires a configured YouTube Data API integration and API key.
-- Accounts, cross-device sync, subscriptions, comments, creator uploads, and a licensed music catalogue are not connected.
-- Video playback requires internet and may be blocked for videos that disallow embedding or by regional/account restrictions.
-- Offline mode caches the app shell only; it does not download/cache video streams.
+- The home screen currently requests a trending-style search query; it is not yet the Android app's personalized FlowNeuro feed.
+- InnerTube is an unofficial, undocumented YouTube interface. YouTube can change it, rate-limit it, or block requests; availability is not guaranteed.
+- This first web adapter covers search metadata only. It does not yet port Android stream extraction, Shorts stream resolution, synced lyrics, downloads, subscription feeds, account sync, comments, or Android's local recommendation engine.
+- Playback uses YouTube Embed, so videos that disallow embedding or are region/account restricted may not play.
+- Offline mode caches the app shell only, not media.
