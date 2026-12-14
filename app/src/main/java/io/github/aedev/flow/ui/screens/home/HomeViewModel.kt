@@ -271,21 +271,35 @@ class HomeViewModel
             // init can race requireInstance() and permanently settle the first Home load empty.
             // Initialize the recommendation engine first, then hydrate and fetch the initial feed.
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
-                FlowNeuroEngine.initialize(context)
-                if (HomeFeedCache.isFresh()) {
+                try {
+                    FlowNeuroEngine.initialize(context)
+                    if (HomeFeedCache.isFresh()) {
+                        _uiState.update {
+                            it.copy(
+                                videos = HomeFeedCache.videos,
+                                shorts = HomeFeedCache.shorts,
+                                origins = HomeFeedCache.origins,
+                                isLoading = false,
+                                isFlowFeed = true,
+                                lastRefreshTime = HomeFeedCache.timestamp,
+                                error = null,
+                            )
+                        }
+                    } else {
+                        feedLoader.hydratePersistentHomeFeed()
+                        loadFlowFeed(forceRefresh = true)
+                    }
+                } catch (error: Exception) {
+                    // Never leave Home stuck on its skeleton if engine startup fails.
+                    isInitialized = false
+                    android.util.Log.e("AwfiPlayHome", "Smart Feed initialization failed", error)
                     _uiState.update {
                         it.copy(
-                            videos = HomeFeedCache.videos,
-                            shorts = HomeFeedCache.shorts,
-                            origins = HomeFeedCache.origins,
                             isLoading = false,
-                            isFlowFeed = true,
-                            lastRefreshTime = HomeFeedCache.timestamp,
+                            isRefreshing = false,
+                            error = appContext.getString(R.string.error_failed_to_load_feed),
                         )
                     }
-                } else {
-                    feedLoader.hydratePersistentHomeFeed()
-                    loadFlowFeed(forceRefresh = true)
                 }
             }
 
@@ -492,7 +506,11 @@ class HomeViewModel
             _uiState.update { it.copy(pendingFeed = null) }
             loadMore.resetHomePrefetch()
             wave2Discovery.cancel()
-            loadFlowFeed(forceRefresh = true)
+            if (!isInitialized) {
+                initialize(appContext)
+            } else {
+                loadFlowFeed(forceRefresh = true)
+            }
         }
 
         fun recordShelfImpressions(visibleIds: List<String>) {
